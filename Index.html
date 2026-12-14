@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f4f6">
+<title>FREE FIRE ARENA</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f4f6;
+  color:#20242b;
+}
+header{
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px}
+.admin-btn{
+  background:#20242b;color:white;border:0;
+  border-radius:10px;padding:11px 15px;
+  cursor:pointer;font-weight:bold;
+}
+main{max-width:850px;margin:auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,#20242b,#414955);
+  color:white;border-radius:18px;
+  padding:35px 24px;margin-bottom:20px;
+}
+.hero h1{font-size:32px;margin:0 0 10px}
+.hero p{color:#d1d5db;line-height:1.6}
+.card{
+  background:white;border:1px solid #e5e7eb;
+  border-radius:15px;padding:20px;margin-bottom:18px;
+}
+h2{font-size:20px;margin:0 0 18px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 6px}
+input{
+  width:100%;padding:13px;
+  border:1px solid #d1d5db;border-radius:9px;
+  font-size:15px;outline:none;
+}
+input:focus{border-color:#4b5563}
+.primary{
+  width:100%;background:#20242b;color:white;
+  border:0;border-radius:10px;padding:14px;
+  font-size:15px;font-weight:bold;cursor:pointer;
+  margin-top:14px;
+}
+.primary:disabled{opacity:.5}
+.muted{font-size:13px;color:#6b7280;line-height:1.6}
+.team{
+  border:1px solid #e5e7eb;border-radius:10px;
+  padding:13px;margin:10px 0;line-height:1.7;
+}
+.qr{
+  display:block;width:220px;max-width:100%;
+  margin:18px auto;border-radius:12px;
+}
+.notice{
+  background:#f3f4f6;border-radius:10px;
+  padding:14px;line-height:1.7;font-size:14px;
+}
+.hidden{display:none!important}
+.admin-row{border-bottom:1px solid #eee;padding:14px 0}
+.small-btn{
+  border:0;border-radius:7px;padding:9px 12px;
+  margin:7px 5px 0 0;cursor:pointer;
+}
+.approve{background:#dcfce7;color:#166534}
+.reject{background:#fee2e2;color:#991b1b}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FREE FIRE ARENA</div>
+  <button class="admin-btn" onclick="showAdmin()">
+    🛡 ADMIN
+  </button>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>FREE FIRE ARENA</h1>
+  <p>สนามแข่งขันสำหรับผู้เล่น Free Fire</p>
+  <p>ค่าสมัครทีมละ 10 บาท | ทีมละ 2 คน</p>
+  <b id="capacity">กำลังโหลดข้อมูล...</b>
+</section>
+
+<section class="card">
+  <h2>สมัครเข้าร่วมการแข่งขัน</h2>
+
+  <form id="registerForm">
+    <label>ชื่อทีม</label>
+    <input name="teamName" maxlength="40" required>
+
+    <label>ชื่อผู้เล่นคนที่ 1</label>
+    <input name="player1" maxlength="40" required>
+
+    <label>UID ผู้เล่นคนที่ 1</label>
+    <input name="uid1" maxlength="30" required>
+
+    <label>ชื่อผู้เล่นคนที่ 2</label>
+    <input name="player2" maxlength="40" required>
+
+    <label>UID ผู้เล่นคนที่ 2</label>
+    <input name="uid2" maxlength="30" required>
+
+    <button class="primary" id="registerButton">
+      สมัครทีม
+    </button>
+  </form>
+
+  <p class="muted">
+    ทีมจะยังไม่ปรากฏในรายชื่อแข่งขันจนกว่า ADMIN จะอนุมัติ
+  </p>
+</section>
+
+<section id="payment" class="card hidden">
+  <h2>ชำระค่าสมัคร</h2>
+  <p>ค่าสมัครทีมละ 10 บาท</p>
+
+  <img
+    class="qr"
+    src="https://drive.google.com/uc?export=view&id=1t-TpT4KdeUtIMq3h01ENcULR2t1m74D3"
+    alt="QR Code ชำระเงิน"
+  >
+
+  <div class="notice">
+    โปรดติดต่อแอดมินเพื่อยืนยันการชำระเงิน
+    <br>
+    หลังจากชำระเงินแล้ว กรุณารอ ADMIN ตรวจสอบและอนุมัติ
+  </div>
+</section>
+
+<section class="card">
+  <h2>ทีมที่ได้รับอนุมัติ</h2>
+  <div id="teams">กำลังโหลด...</div>
+</section>
+
+<section class="card">
+  <h2>ตารางคะแนน</h2>
+  <div id="results">ยังไม่มีผลการแข่งขัน</div>
+</section>
+
+<section id="adminPanel" class="card hidden">
+  <h2>ADMIN PANEL</h2>
+
+  <div id="loginBox">
+    <label>รหัสผ่าน ADMIN</label>
+    <input id="adminPassword" type="password" autocomplete="current-password">
+    <button class="primary" onclick="loginAdmin()">
+      เข้าสู่ระบบ
+    </button>
+  </div>
+
+  <div id="adminContent" class="hidden">
+    <button class="small-btn reject" onclick="logoutAdmin()">
+      ออกจากระบบ
+    </button>
+
+    <h2 style="margin-top:20px">จัดการทีม</h2>
+    <div id="adminTeams"></div>
+
+    <h2 style="margin-top:25px">บันทึกคะแนน</h2>
+    <div id="resultForm"></div>
+
+    <button class="primary" onclick="saveResults()">
+      บันทึกผลการแข่งขัน
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer>FREE FIRE ARENA</footer>
+
+<script>
+/*
+  ใส่ URL ของ Google Apps Script Web App
+  ในตัวแปรนี้ก่อนใช้งาน
+*/
+const API_URL = "ใส่_URL_GOOGLE_APPS_SCRIPT_ของคุณ";
+
+let adminToken = "";
+
+/* เชื่อมต่อ Google Apps Script */
+async function api(functionName, ...args) {
+  if (!API_URL.startsWith("https://script.google.com/")) {
+    throw new Error("กรุณาตั้งค่า API_URL ก่อนใช้งาน");
+  }
+
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      action: functionName,
+      args: args
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("เชื่อมต่อระบบไม่สำเร็จ");
+  }
+
+  return await response.json();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function showAdmin() {
+  document.getElementById("adminPanel").classList.toggle("hidden");
+}
+
+async function loadPublic() {
+  try {
+    const data = await api("getPublicData");
+
+    document.getElementById("capacity").textContent =
+      `ทีมที่ได้รับอนุมัติ ${data.teamCount} / ${data.maxTeams}`;
+
+    document.getElementById("teams").innerHTML =
+      data.teams.length
+        ? data.teams.map(t => `
+          <div class="team">
+            <b>${escapeHTML(t.teamName)}</b><br>
+            ${escapeHTML(t.player1)} / ${escapeHTML(t.player2)}
+          </div>
+        `).join("")
+        : "ยังไม่มีทีมที่ได้รับอนุมัติ";
+
+    document.getElementById("results").innerHTML =
+      data.results.length
+        ? data.results.map(r => `
+          <div class="team">
+            อันดับ ${r.place} :
+            <b>${escapeHTML(r.teamName)}</b><br>
+            คะแนน ${r.points}<br>
+            เพชรรางวัล ${r.diamonds}
+          </div>
+        `).join("")
+        : "ยังไม่มีผลการแข่งขัน";
+
+  } catch (error) {
+    document.getElementById("teams").textContent =
+      "ยังเชื่อมต่อระบบไม่ได้";
+    console.error(error);
+  }
+}
+
+/* สมัครทีม */
+document.getElementById("registerForm")
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("registerButton");
+  button.disabled = true;
+  button.textContent = "กำลังสมัคร...";
+
+  const data = Object.fromEntries(new FormData(this).entries());
+
+  try {
+    const result = await api("registerTeam", data);
+
+    if (!result.success) {
+      throw new Error(result.message || "สมัครไม่สำเร็จ");
+    }
+
+    alert(result.message);
+    document.getElementById("payment").classList.remove("hidden");
+    this.reset();
+    await loadPublic();
+
+  } catch (error) {
+    alert(error.message || "สมัครไม่สำเร็จ");
+  }
+
+  button.disabled = false;
+  button.textContent = "สมัครทีม";
+});
+
+/* ADMIN */
+async function loginAdmin() {
+  const password = document.getElementById("adminPassword").value;
+
+  try {
+    const result = await api("adminLogin", password);
+
+    if (!result.success) {
+      alert(result.message || "เข้าสู่ระบบไม่สำเร็จ");
+      return;
+    }
+
+    adminToken = result.token;
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("adminContent").classList.remove("hidden");
+
+    document.getElementById("adminPassword").value = "";
+
+    await loadAdmin();
+
+  } catch (error) {
+    alert(error.message || "เชื่อมต่อ ADMIN ไม่สำเร็จ");
+  }
+}
+
+/* โหลดข้อมูล ADMIN */
+async function loadAdmin() {
+  try {
+    const data = await api("adminGetData", adminToken);
+
+    document.getElementById("adminTeams").innerHTML =
+      data.registrations.map(t => `
+        <div class="admin-row">
+          <b>${escapeHTML(t.teamName)}</b><br>
+          ${escapeHTML(t.player1)} / ${escapeHTML(t.player2)}<br>
+          UID: ${escapeHTML(t.uid1)} / ${escapeHTML(t.uid2)}<br>
+          สถานะ: ${escapeHTML(t.status)}
+
+          ${t.status === "PENDING_PAYMENT" ? `
+            <br>
+            <button class="small-btn approve"
+              onclick="approveTeam(${t.row})">อนุมัติ</button>
+            <button class="small-btn reject"
+              onclick="rejectTeam(${t.row})">ปฏิเสธ</button>
+          ` : ""}
+        </div>
+      `).join("") || "ยังไม่มีรายการสมัคร";
+
+    document.getElementById("resultForm").innerHTML =
+      data.registrations
+        .filter(t => t.status === "APPROVED")
+        .map(t => `
+          <div class="team">
+            <b>${escapeHTML(t.teamName)}</b>
+
+            <label>อันดับ</label>
+            <input class="place" type="number" min="1" max="8"
+              data-team="${escapeHTML(t.teamName)}">
+
+            <label>คะแนน</label>
+            <input class="points" type="number" min="0" value="0">
+
+            <label>เพชรรางวัล (อันดับ 1-3)</label>
+            <input class="diamonds" type="number" min="0" value="0">
+          </div>
+        `).join("");
+
+  } catch (error) {
+    alert(error.message || "โหลดข้อมูล ADMIN ไม่สำเร็จ");
+  }
+}
+
+async function approveTeam(row) {
+  if (!confirm("ตรวจสอบการชำระเงินแล้วและต้องการอนุมัติใช่ไหม?")) return;
+
+  try {
+    await api("adminApprove", adminToken, row);
+    await loadAdmin();
+    await loadPublic();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function rejectTeam(row) {
+  if (!confirm("ต้องการปฏิเสธทีมนี้ใช่ไหม?")) return;
+
+  try {
+    await api("adminReject", adminToken, row);
+    await loadAdmin();
+    await loadPublic();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+/* บันทึกคะแนน */
+async function saveResults() {
+  const cards = [...document.querySelectorAll("#resultForm .team")];
+
+  const results = cards.map(card => ({
+    teamName: card.querySelector(".place").dataset.team,
+    place: card.querySelector(".place").value,
+    points: card.querySelector(".points").value,
+    diamonds: card.querySelector(".diamonds").value
+  })).filter(r => r.place !== "");
+
+  try {
+    const result = await api("adminSaveResults", adminToken, results);
+    alert(result.message || "บันทึกเรียบร้อย");
+    await loadPublic();
+  } catch (error) {
+    alert(error.message || "บันทึกไม่สำเร็จ");
+  }
+}
+
+/* ออกจากระบบ */
+async function logoutAdmin() {
+  try {
+    await api("adminLogout", adminToken);
+  } catch (error) {
+    console.error(error);
+  }
+
+  adminToken = "";
+  document.getElementById("adminContent").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+}
+
+loadPublic();
+setInterval(loadPublic, 5000);
+</script>
+
+</body>
+</html>

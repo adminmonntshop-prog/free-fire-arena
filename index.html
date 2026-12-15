@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -8,60 +9,56 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;font-family:Arial,sans-serif;
-  background:#f3f4f6;color:#20242b;
-}
-header{
-  background:#fff;border-bottom:1px solid #e5e7eb;
-  padding:16px 20px;display:flex;align-items:center;
-  justify-content:space-between;position:sticky;top:0;z-index:10;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#20242b}
+header{background:#fff;border-bottom:1px solid #e5e7eb;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
 .logo{font-size:19px;font-weight:900;letter-spacing:1px}
-.admin-btn{
-  background:#20242b;color:white;border:0;
-  border-radius:10px;padding:11px 15px;
-  cursor:pointer;font-weight:bold;
-  display:flex;align-items:center;gap:7px;
-}
+.admin-btn{background:#20242b;color:white;border:0;border-radius:10px;padding:11px 15px;cursor:pointer;font-weight:bold;display:flex;align-items:center;gap:7px}
 main{max-width:850px;margin:auto;padding:20px}
-.hero{
-  background:linear-gradient(135deg,#20242b,#414955);
-  color:white;border-radius:18px;padding:35px 24px;margin-bottom:16px;
-}
+.hero{background:linear-gradient(135deg,#20242b,#414955);color:white;border-radius:18px;padding:35px 24px;margin-bottom:16px}
 .hero h1{font-size:32px;margin:0 0 10px}
 .hero p{color:#d1d5db;line-height:1.6}
-.full-table-btn{
-  display:block;width:100%;padding:18px 15px;
-  margin:0 0 22px;border:0;border-radius:14px;
-  background:linear-gradient(135deg,#f59e0b,#fbbf24);
-  color:#20242b;font-size:18px;font-weight:900;
-  cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.13);
-}
-.full-table-btn:active{transform:scale(.99)}
-.card{
-  background:white;border:1px solid #e5e7eb;
-  border-radius:15px;padding:20px;margin-bottom:18px;
-}
+.full-table-btn{display:block;width:100%;padding:18px 15px;margin:0 0 22px;border:0;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#20242b;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.13)}
+.card{background:white;border:1px solid #e5e7eb;border-radius:15px;padding:20px;margin-bottom:18px}
 h2{font-size:20px;margin:0 0 18px}
 label{display:block;font-size:14px;font-weight:bold;margin:12px 0 6px}
-input{
-  width:100%;padding:13px;border:1px solid #d1d5db;
-  border-radius:9px;font-size:15px;outline:none;
-}
+input{width:100%;padding:13px;border:1px solid #d1d5db;border-radius:9px;font-size:15px;outline:none}
 input:focus{border-color:#4b5563}
-.primary{
-  width:100%;background:#20242b;color:white;
-  border:0;border-radius:10px;padding:14px;
-  font-size:15px;font-weight:bold;cursor:pointer;margin-top:14px;
-}
+.primary{width:100%;background:#20242b;color:white;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:14px}
 .primary:disabled{opacity:.5;cursor:not-allowed}
 .muted{font-size:13px;color:#6b7280;line-height:1.6}
-.team{
-  border:1px solid #e5e7eb;border-radius:10px;
-  padding:13px;margin:10px 0;line-height:1.7;
+.team{border:1px solid #e5e7eb;border-radius:10px;padding:13px;margin:10px 0;line-height:1.7}
+
+/* กรอบ QR Code */
+.qr-frame{
+  width:300px;
+  max-width:100%;
+  margin:22px auto;
+  padding:16px;
+  background:#fff;
+  border:2px solid #e5e7eb;
+  border-radius:22px;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+  text-align:center;
 }
-.qr{display:block;width:220px;max-width:100%;margin:18px auto;border-radius:12px}
+.qr{
+  display:block;
+  width:100%;
+  height:auto;
+  margin:0 auto;
+  border-radius:12px;
+}
+.qr-caption{
+  margin-top:12px;
+  font-size:14px;
+  font-weight:bold;
+  color:#20242b;
+}
+.qr-error{
+  padding:15px;
+  color:#b91c1c;
+  font-size:13px;
+  line-height:1.6;
+}
 .notice{background:#f3f4f6;border-radius:10px;padding:14px;line-height:1.7;font-size:14px}
 .hidden{display:none!important}
 .admin-row{border-bottom:1px solid #eee;padding:14px 0;line-height:1.8}
@@ -70,43 +67,22 @@ input:focus{border-color:#4b5563}
 .reject{background:#fee2e2;color:#991b1b}
 .delete-btn{background:#20242b;color:white}
 footer{text-align:center;padding:25px;color:#888;font-size:12px}
-.table-wrap{
-  width:100%;overflow-x:auto;border:1px solid #d1d5db;
-  border-radius:10px;background:white;
-}
-.score-table{
-  width:100%;min-width:520px;border-collapse:collapse;
-  text-align:center;font-size:14px;
-}
-.score-table th,.score-table td{
-  border:1px solid #d1d5db;padding:13px 10px;
-}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid #d1d5db;border-radius:10px;background:white}
+.score-table{width:100%;min-width:520px;border-collapse:collapse;text-align:center;font-size:14px}
+.score-table th,.score-table td{border:1px solid #d1d5db;padding:13px 10px}
 .score-table th{background:#20242b;color:white;font-weight:800}
 .score-table tbody tr:nth-child(even){background:#f3f4f6}
 .score-table td:nth-child(2){text-align:left;font-weight:bold}
-.table-empty{
-  padding:24px;text-align:center;color:#6b7280;
-  border:1px dashed #d1d5db;border-radius:10px;
-}
-.full-table-page{
-  position:fixed;inset:0;z-index:100;
-  background:#f3f4f6;overflow-y:auto;
-}
-.full-table-header{
-  background:#20242b;color:white;padding:17px 16px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;position:sticky;top:0;z-index:2;
-}
+.table-empty{padding:24px;text-align:center;color:#6b7280;border:1px dashed #d1d5db;border-radius:10px}
+.full-table-page{position:fixed;inset:0;z-index:100;background:#f3f4f6;overflow-y:auto}
+.full-table-header{background:#20242b;color:white;padding:17px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2}
 .full-table-header h2{margin:0;font-size:18px}
-.back-btn{
-  background:white;color:#20242b;border:0;
-  border-radius:9px;padding:11px 14px;
-  font-weight:bold;cursor:pointer;white-space:nowrap;
-}
+.back-btn{background:white;color:#20242b;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .full-table-content{max-width:1100px;margin:auto;padding:20px}
 .full-table-content h1{text-align:center;font-size:25px;margin:8px 0}
 .full-table-content .muted{text-align:center;margin-bottom:20px}
 .refresh-note{text-align:center;font-size:12px;color:#6b7280;margin-top:12px}
+
 @media(max-width:600px){
   main{padding:14px}
   .hero{padding:27px 19px}
@@ -124,9 +100,7 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
 <header>
   <div class="logo">FREE FIRE ARENA</div>
   <button class="admin-btn" type="button" onclick="showAdmin()">
-    <svg width="18" height="18" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
     </svg>
     ADMIN
@@ -148,7 +122,6 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
 
 <section class="card">
   <h2>สมัครเข้าร่วมการแข่งขัน</h2>
-
   <form id="registerForm">
     <label>ชื่อทีม</label>
     <input name="teamName" maxlength="40" required>
@@ -165,23 +138,27 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
     <label>UID ผู้เล่นคนที่ 2</label>
     <input name="uid2" maxlength="30" required>
 
-    <button class="primary" id="registerButton" type="submit">
-      สมัครทีม
-    </button>
+    <button class="primary" id="registerButton" type="submit">สมัครทีม</button>
   </form>
-
-  <p class="muted">
-    ทีมจะยังไม่ปรากฏในรายชื่อแข่งขันจนกว่า ADMIN จะอนุมัติ
-  </p>
+  <p class="muted">ทีมจะยังไม่ปรากฏในรายชื่อแข่งขันจนกว่า ADMIN จะอนุมัติ</p>
 </section>
 
 <section id="payment" class="card hidden">
   <h2>ชำระค่าสมัคร</h2>
   <p>ค่าสมัครทีมละ 10 บาท</p>
 
-  <img class="qr"
-    src="https://drive.google.com/uc?export=view&id=1t-TpT4KdeUtIMq3h01ENcULR2t1m74D3"
-    alt="QR Code ชำระเงิน">
+  <div class="qr-frame">
+    <img
+      class="qr"
+      src="./Messenger_creation_EACAAAE6-0906-4B93-81DC-3EB56DA25D33.jpeg"
+      alt="QR Code TrueMoney"
+      onerror="this.classList.add('hidden');document.getElementById('qrError').classList.remove('hidden');"
+    >
+    <div id="qrError" class="qr-error hidden">
+      ไม่สามารถโหลดภาพ QR Code ได้ กรุณาตรวจสอบชื่อไฟล์ใน GitHub
+    </div>
+    <div class="qr-caption">FREE FIRE ARENA</div>
+  </div>
 
   <div class="notice">
     โปรดติดต่อแอดมินเพื่อยืนยันการชำระเงิน
@@ -202,31 +179,19 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
 
 <section id="adminPanel" class="card hidden">
   <h2>ADMIN PANEL</h2>
-
   <div id="loginBox">
     <label>รหัสผ่าน ADMIN</label>
-    <input id="adminPassword" type="password"
-      autocomplete="current-password">
-
-    <button class="primary" type="button" onclick="loginAdmin()">
-      เข้าสู่ระบบ
-    </button>
+    <input id="adminPassword" type="password" autocomplete="current-password">
+    <button class="primary" type="button" onclick="loginAdmin()">เข้าสู่ระบบ</button>
   </div>
 
   <div id="adminContent" class="hidden">
-    <button class="small-btn reject" type="button" onclick="logoutAdmin()">
-      ออกจากระบบ
-    </button>
-
+    <button class="small-btn reject" type="button" onclick="logoutAdmin()">ออกจากระบบ</button>
     <h2 style="margin-top:20px">จัดการทีม</h2>
     <div id="adminTeams"></div>
-
     <h2 style="margin-top:25px">บันทึกคะแนน</h2>
     <div id="resultForm"></div>
-
-    <button class="primary" type="button" onclick="saveResults()">
-      บันทึกผลการแข่งขัน
-    </button>
+    <button class="primary" type="button" onclick="saveResults()">บันทึกผลการแข่งขัน</button>
   </div>
 </section>
 
@@ -234,23 +199,16 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
 
 <section id="fullTablePage" class="full-table-page hidden">
   <div class="full-table-header">
-    <button class="back-btn" type="button" onclick="closeFullTable()">
-      กลับหน้าแรก
-    </button>
+    <button class="back-btn" type="button" onclick="closeFullTable()">กลับหน้าแรก</button>
     <h2>FREE FIRE ARENA</h2>
   </div>
-
   <div class="full-table-content">
     <h1>ตารางคะแนนการแข่งขัน</h1>
     <p class="muted">ผลการแข่งขันและอันดับทีม</p>
-
     <div id="fullResults">
       <div class="table-empty">กำลังโหลดตารางคะแนน...</div>
     </div>
-
-    <p class="refresh-note">
-      ตารางจะอัปเดตข้อมูลอัตโนมัติทุก 5 วินาที
-    </p>
+    <p class="refresh-note">ตารางจะอัปเดตข้อมูลอัตโนมัติทุก 5 วินาที</p>
   </div>
 </section>
 
@@ -258,24 +216,14 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
 
 <script>
 
-/**************************************************
- * ตั้งค่า API
- **************************************************/
-
-const API_URL = "https://script.google.com/macros/s/AKfycbxTuuMfkiRiPYMEXEfA3AWTo7Dq2KoG2Q2A4w40m_bF1xUvB5EMQ4JmnlM2D3XxYKJo/exec";
+/* ตั้งค่า API */
+const API_URL = "https://script.google.com/macros/s/AKfycbxTuuMfkiRiPYMeXEfA3AWTo7Dq2KoG2Q2A4w40m_bF1xUvB5EMQ4JmnlM2D3XxYKJo/exec";
 
 let latestResults = [];
 let adminToken = "";
 
-/**************************************************
- * เชื่อมต่อ API
- **************************************************/
-
+/* เชื่อมต่อ API */
 async function api(functionName, ...args) {
-  if (!API_URL.startsWith("https://script.google.com/")) {
-    throw new Error("API URL ไม่ถูกต้อง");
-  }
-
   const response = await fetch(API_URL, {
     method: "POST",
     headers: {
@@ -287,9 +235,7 @@ async function api(functionName, ...args) {
     })
   });
 
-  if (!response.ok) {
-    throw new Error("เชื่อมต่อระบบไม่สำเร็จ");
-  }
+  if (!response.ok) throw new Error("เชื่อมต่อระบบไม่สำเร็จ");
 
   const result = await response.json();
 
@@ -300,24 +246,14 @@ async function api(functionName, ...args) {
   return result.data;
 }
 
-/**************************************************
- * ป้องกัน HTML Injection
- **************************************************/
-
+/* ป้องกัน HTML Injection */
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
 
-/**************************************************
- * ตารางคะแนน
- **************************************************/
-
+/* ตารางคะแนน */
 function renderScoreTable(results) {
   if (!Array.isArray(results) || results.length === 0) {
     return '<div class="table-empty">ยังไม่มีผลการแข่งขัน</div>';
@@ -332,10 +268,7 @@ function renderScoreTable(results) {
       <table class="score-table">
         <thead>
           <tr>
-            <th>อันดับ</th>
-            <th>ชื่อทีม</th>
-            <th>คะแนน</th>
-            <th>เพชรรางวัล</th>
+            <th>อันดับ</th><th>ชื่อทีม</th><th>คะแนน</th><th>เพชรรางวัล</th>
           </tr>
         </thead>
         <tbody>
@@ -353,48 +286,30 @@ function renderScoreTable(results) {
   `;
 }
 
-/**************************************************
- * เปิด / ปิดตารางเต็มหน้า
- **************************************************/
-
+/* ตารางเต็มหน้า */
 function openFullTable() {
-  document.getElementById("fullTablePage")
-    .classList.remove("hidden");
-
+  document.getElementById("fullTablePage").classList.remove("hidden");
   document.body.style.overflow = "hidden";
   renderFullTable();
 }
-
 function closeFullTable() {
-  document.getElementById("fullTablePage")
-    .classList.add("hidden");
-
+  document.getElementById("fullTablePage").classList.add("hidden");
   document.body.style.overflow = "";
 }
-
 function renderFullTable() {
-  document.getElementById("fullResults").innerHTML =
-    renderScoreTable(latestResults);
+  document.getElementById("fullResults").innerHTML = renderScoreTable(latestResults);
 }
 
-/**************************************************
- * เปิดหน้า ADMIN
- **************************************************/
-
+/* เปิด ADMIN */
 function showAdmin() {
   const panel = document.getElementById("adminPanel");
-
   panel.classList.toggle("hidden");
-
   if (!panel.classList.contains("hidden") && !adminToken) {
     document.getElementById("adminPassword").focus();
   }
 }
 
-/**************************************************
- * โหลดข้อมูลสาธารณะ
- **************************************************/
-
+/* โหลดข้อมูลสาธารณะ */
 async function loadPublic() {
   try {
     const data = await api("getPublicData");
@@ -412,83 +327,54 @@ async function loadPublic() {
         `).join("")
         : "ยังไม่มีทีมที่ได้รับอนุมัติ";
 
-    latestResults = Array.isArray(data.results)
-      ? data.results
-      : [];
+    latestResults = Array.isArray(data.results) ? data.results : [];
+    document.getElementById("results").innerHTML = renderScoreTable(latestResults);
 
-    document.getElementById("results").innerHTML =
-      renderScoreTable(latestResults);
-
-    if (!document.getElementById("fullTablePage")
-      .classList.contains("hidden")) {
+    if (!document.getElementById("fullTablePage").classList.contains("hidden")) {
       renderFullTable();
     }
 
   } catch (error) {
-    document.getElementById("teams").textContent =
-      "ยังเชื่อมต่อระบบไม่ได้";
-
-    document.getElementById("results").textContent =
-      "โหลดตารางคะแนนไม่สำเร็จ";
-
+    document.getElementById("teams").textContent = "ยังเชื่อมต่อระบบไม่ได้";
+    document.getElementById("results").textContent = "โหลดตารางคะแนนไม่สำเร็จ";
     document.getElementById("fullResults").innerHTML =
       '<div class="table-empty">ยังเชื่อมต่อระบบไม่ได้</div>';
-
     console.error("Public API:", error);
   }
 }
 
-/**************************************************
- * สมัครทีม
- **************************************************/
+/* สมัครทีม */
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-document.getElementById("registerForm")
-  .addEventListener("submit", async function(e) {
+  const button = document.getElementById("registerButton");
+  button.disabled = true;
+  button.textContent = "กำลังสมัคร...";
 
-    e.preventDefault();
+  const data = Object.fromEntries(new FormData(this).entries());
 
-    const button = document.getElementById("registerButton");
-
-    button.disabled = true;
-    button.textContent = "กำลังสมัคร...";
-
-    const data = Object.fromEntries(
-      new FormData(this).entries()
-    );
-
-    try {
-      const result = await api("registerTeam", data);
-
-      if (!result || !result.success) {
-        throw new Error(result?.message || "สมัครไม่สำเร็จ");
-      }
-
-      alert(result.message || "สมัครทีมเรียบร้อย");
-
-      document.getElementById("payment")
-        .classList.remove("hidden");
-
-      this.reset();
-
-      await loadPublic();
-
-    } catch (error) {
-      alert(error.message || "สมัครไม่สำเร็จ");
-
-    } finally {
-      button.disabled = false;
-      button.textContent = "สมัครทีม";
+  try {
+    const result = await api("registerTeam", data);
+    if (!result || !result.success) {
+      throw new Error(result?.message || "สมัครไม่สำเร็จ");
     }
+
+    alert(result.message || "สมัครทีมเรียบร้อย");
+    document.getElementById("payment").classList.remove("hidden");
+    this.reset();
+    await loadPublic();
+
+  } catch (error) {
+    alert(error.message || "สมัครไม่สำเร็จ");
+  } finally {
+    button.disabled = false;
+    button.textContent = "สมัครทีม";
+  }
 });
 
-/**************************************************
- * ADMIN LOGIN
- **************************************************/
-
+/* ADMIN LOGIN */
 async function loginAdmin() {
-  const passwordInput =
-    document.getElementById("adminPassword");
-
+  const passwordInput = document.getElementById("adminPassword");
   const password = passwordInput.value;
 
   if (!password) {
@@ -499,20 +385,14 @@ async function loginAdmin() {
 
   try {
     const result = await api("adminLogin", password);
-
     if (!result || !result.success || !result.token) {
       throw new Error(result?.message || "เข้าสู่ระบบไม่สำเร็จ");
     }
 
     adminToken = result.token;
     passwordInput.value = "";
-
-    document.getElementById("loginBox")
-      .classList.add("hidden");
-
-    document.getElementById("adminContent")
-      .classList.remove("hidden");
-
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("adminContent").classList.remove("hidden");
     await loadAdmin();
 
   } catch (error) {
@@ -520,10 +400,7 @@ async function loginAdmin() {
   }
 }
 
-/**************************************************
- * โหลดข้อมูล ADMIN
- **************************************************/
-
+/* โหลดข้อมูล ADMIN */
 async function loadAdmin() {
   try {
     const data = await api("adminGetData", adminToken);
@@ -538,137 +415,75 @@ async function loadAdmin() {
 
           ${t.status === "PENDING_PAYMENT" ? `
             <br>
-            <button class="small-btn approve" type="button"
-              onclick="approveTeam(${Number(t.row)})">
-              อนุมัติ
-            </button>
-
-            <button class="small-btn reject" type="button"
-              onclick="rejectTeam(${Number(t.row)})">
-              ไม่อนุมัติ
-            </button>
+            <button class="small-btn approve" type="button" onclick="approveTeam(${Number(t.row)})">อนุมัติ</button>
+            <button class="small-btn reject" type="button" onclick="rejectTeam(${Number(t.row)})">ไม่อนุมัติ</button>
           ` : ""}
 
           <br>
-          <button class="small-btn delete-btn" type="button"
-            onclick="deleteTeam(${Number(t.row)})">
-            ลบทีม
-          </button>
+          <button class="small-btn delete-btn" type="button" onclick="deleteTeam(${Number(t.row)})">ลบทีม</button>
         </div>
       `).join("") || "ยังไม่มีรายการสมัคร";
 
     document.getElementById("resultForm").innerHTML =
-      data.registrations
-        .filter(t => t.status === "APPROVED")
-        .map(t => `
-          <div class="team">
-            <b>${escapeHTML(t.teamName)}</b>
-
-            <label>อันดับ</label>
-            <input class="place" type="number" min="1" max="8"
-              data-team="${escapeHTML(t.teamName)}">
-
-            <label>คะแนน</label>
-            <input class="points" type="number" min="0" value="0">
-
-            <label>เพชรรางวัล (อันดับ 1-3)</label>
-            <input class="diamonds" type="number" min="0" value="0">
-          </div>
-        `).join("");
+      data.registrations.filter(t => t.status === "APPROVED").map(t => `
+        <div class="team">
+          <b>${escapeHTML(t.teamName)}</b>
+          <label>อันดับ</label>
+          <input class="place" type="number" min="1" max="8" data-team="${escapeHTML(t.teamName)}">
+          <label>คะแนน</label>
+          <input class="points" type="number" min="0" value="0">
+          <label>เพชรรางวัล (อันดับ 1-3)</label>
+          <input class="diamonds" type="number" min="0" value="0">
+        </div>
+      `).join("");
 
   } catch (error) {
     alert(error.message || "โหลดข้อมูล ADMIN ไม่สำเร็จ");
   }
 }
 
-/**************************************************
- * อนุมัติทีม
- **************************************************/
-
+/* อนุมัติทีม */
 async function approveTeam(row) {
-  if (!confirm("ตรวจสอบการชำระเงินแล้วและต้องการอนุมัติใช่ไหม?")) {
-    return;
-  }
-
+  if (!confirm("ตรวจสอบการชำระเงินแล้วและต้องการอนุมัติใช่ไหม?")) return;
   try {
-    const result = await api(
-      "adminApprove",
-      adminToken,
-      row
-    );
-
+    const result = await api("adminApprove", adminToken, row);
     alert(result?.message || "อนุมัติเรียบร้อย");
-
     await loadAdmin();
     await loadPublic();
-
   } catch (error) {
     alert(error.message || "อนุมัติไม่สำเร็จ");
   }
 }
 
-/**************************************************
- * ไม่อนุมัติทีม
- **************************************************/
-
+/* ไม่อนุมัติทีม */
 async function rejectTeam(row) {
-  if (!confirm("ต้องการไม่อนุมัติทีมนี้ใช่ไหม?")) {
-    return;
-  }
-
+  if (!confirm("ต้องการไม่อนุมัติทีมนี้ใช่ไหม?")) return;
   try {
-    const result = await api(
-      "adminReject",
-      adminToken,
-      row
-    );
-
+    const result = await api("adminReject", adminToken, row);
     alert(result?.message || "ปฏิเสธรายการเรียบร้อย");
-
     await loadAdmin();
     await loadPublic();
-
   } catch (error) {
     alert(error.message || "ปฏิเสธไม่สำเร็จ");
   }
 }
 
-/**************************************************
- * ลบทีม
- **************************************************/
-
+/* ลบทีม */
 async function deleteTeam(row) {
-  if (!confirm(
-    "ยืนยันลบทีมนี้ใช่ไหม?\n\nข้อมูลทีมและผลคะแนนของทีมนี้จะถูกลบถาวร"
-  )) {
-    return;
-  }
-
+  if (!confirm("ยืนยันลบทีมนี้ใช่ไหม?\n\nข้อมูลทีมและผลคะแนนของทีมนี้จะถูกลบถาวร")) return;
   try {
-    const result = await api(
-      "adminDeleteTeam",
-      adminToken,
-      row
-    );
-
+    const result = await api("adminDeleteTeam", adminToken, row);
     alert(result?.message || "ลบทีมเรียบร้อย");
-
     await loadAdmin();
     await loadPublic();
-
   } catch (error) {
     alert(error.message || "ลบทีมไม่สำเร็จ");
   }
 }
 
-/**************************************************
- * บันทึกคะแนน
- **************************************************/
-
+/* บันทึกคะแนน */
 async function saveResults() {
-  const cards = [
-    ...document.querySelectorAll("#resultForm .team")
-  ];
+  const cards = [...document.querySelectorAll("#resultForm .team")];
 
   const results = cards.map(card => ({
     teamName: card.querySelector(".place").dataset.team,
@@ -678,25 +493,15 @@ async function saveResults() {
   })).filter(r => r.place !== "");
 
   try {
-    const result = await api(
-      "adminSaveResults",
-      adminToken,
-      results
-    );
-
+    const result = await api("adminSaveResults", adminToken, results);
     alert(result?.message || "บันทึกเรียบร้อย");
-
     await loadPublic();
-
   } catch (error) {
     alert(error.message || "บันทึกไม่สำเร็จ");
   }
 }
 
-/**************************************************
- * ออกจากระบบ ADMIN
- **************************************************/
-
+/* ออกจากระบบ */
 async function logoutAdmin() {
   try {
     await api("adminLogout", adminToken);
@@ -705,20 +510,12 @@ async function logoutAdmin() {
   }
 
   adminToken = "";
-
-  document.getElementById("adminContent")
-    .classList.add("hidden");
-
-  document.getElementById("loginBox")
-    .classList.remove("hidden");
-
+  document.getElementById("adminContent").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
   document.getElementById("adminPassword").value = "";
 }
 
-/**************************************************
- * เริ่มระบบ
- **************************************************/
-
+/* เริ่มระบบ */
 loadPublic();
 setInterval(loadPublic, 5000);
 

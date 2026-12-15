@@ -220,8 +220,13 @@ async function api(functionName, ...args) {
     throw new Error("เชื่อมต่อระบบไม่สำเร็จ");
   }
 
-  return await response.json();
+ const result = await response.json();
+
+if (!result.success) {
+  throw new Error(result.message || "เกิดข้อผิดพลาด");
 }
+
+return result.data;
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({

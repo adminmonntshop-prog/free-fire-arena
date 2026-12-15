@@ -28,10 +28,21 @@ header{
 main{max-width:850px;margin:auto;padding:20px}
 .hero{
   background:linear-gradient(135deg,#20242b,#414955);
-  color:white;border-radius:18px;padding:35px 24px;margin-bottom:20px;
+  color:white;border-radius:18px;padding:35px 24px;margin-bottom:16px;
 }
 .hero h1{font-size:32px;margin:0 0 10px}
 .hero p{color:#d1d5db;line-height:1.6}
+
+/* ปุ่มเปิดตารางเต็มหน้า */
+.full-table-btn{
+  display:block;width:100%;padding:18px 15px;
+  margin:0 0 22px;border:0;border-radius:14px;
+  background:linear-gradient(135deg,#f59e0b,#fbbf24);
+  color:#20242b;font-size:18px;font-weight:900;
+  cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.13);
+}
+.full-table-btn:active{transform:scale(.99)}
+
 .card{
   background:white;border:1px solid #e5e7eb;
   border-radius:15px;padding:20px;margin-bottom:18px;
@@ -62,6 +73,65 @@ input:focus{border-color:#4b5563}
 .approve{background:#dcfce7;color:#166534}
 .reject{background:#fee2e2;color:#991b1b}
 footer{text-align:center;padding:25px;color:#888;font-size:12px}
+
+/* ตารางจริง */
+.table-wrap{
+  width:100%;overflow-x:auto;border:1px solid #d1d5db;
+  border-radius:10px;background:white;
+}
+.score-table{
+  width:100%;min-width:520px;border-collapse:collapse;
+  text-align:center;font-size:14px;
+}
+.score-table th,.score-table td{
+  border:1px solid #d1d5db;padding:13px 10px;
+}
+.score-table th{
+  background:#20242b;color:white;font-weight:800;
+}
+.score-table tbody tr:nth-child(even){background:#f3f4f6}
+.score-table td:nth-child(2){text-align:left;font-weight:bold}
+.table-empty{
+  padding:24px;text-align:center;color:#6b7280;
+  border:1px dashed #d1d5db;border-radius:10px;
+}
+
+/* หน้าตารางเต็มจอ */
+.full-table-page{
+  position:fixed;inset:0;z-index:100;
+  background:#f3f4f6;overflow-y:auto;
+}
+.full-table-header{
+  background:#20242b;color:white;padding:17px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;position:sticky;top:0;z-index:2;
+}
+.full-table-header h2{margin:0;font-size:18px}
+.back-btn{
+  background:white;color:#20242b;border:0;
+  border-radius:9px;padding:11px 14px;
+  font-weight:bold;cursor:pointer;white-space:nowrap;
+}
+.full-table-content{
+  max-width:1100px;margin:auto;padding:20px;
+}
+.full-table-content h1{
+  text-align:center;font-size:25px;margin:8px 0;
+}
+.full-table-content .muted{text-align:center;margin-bottom:20px}
+.refresh-note{
+  text-align:center;font-size:12px;color:#6b7280;margin-top:12px;
+}
+
+@media(max-width:600px){
+  main{padding:14px}
+  .hero{padding:27px 19px}
+  .hero h1{font-size:27px}
+  .full-table-content{padding:12px}
+  .full-table-content h1{font-size:21px}
+  .full-table-header h2{font-size:16px}
+  .back-btn{padding:10px;font-size:13px}
+}
 </style>
 </head>
 
@@ -79,7 +149,7 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
   </button>
 </header>
 
-<main>
+<main id="homePage">
 
 <section class="hero">
   <h1>FREE FIRE ARENA</h1>
@@ -87,6 +157,11 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
   <p>ค่าสมัครทีมละ 10 บาท | ทีมละ 2 คน</p>
   <b id="capacity">กำลังโหลดข้อมูล...</b>
 </section>
+
+<!-- ปุ่มดูตารางคะแนนแบบเต็มหน้า -->
+<button class="full-table-btn" type="button" onclick="openFullTable()">
+  ดูตารางคะแนนเต็มหน้า
+</button>
 
 <section class="card">
   <h2>สมัครเข้าร่วมการแข่งขัน</h2>
@@ -131,7 +206,7 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
 
 <section class="card">
   <h2>ตารางคะแนน</h2>
-  <div id="results">ยังไม่มีผลการแข่งขัน</div>
+  <div id="results">กำลังโหลด...</div>
 </section>
 
 <section id="adminPanel" class="card hidden">
@@ -158,12 +233,32 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
 
 </main>
 
+<!-- หน้าตารางคะแนนแบบเต็มหน้า -->
+<section id="fullTablePage" class="full-table-page hidden">
+  <div class="full-table-header">
+    <button class="back-btn" type="button" onclick="closeFullTable()">กลับหน้าแรก</button>
+    <h2>FREE FIRE ARENA</h2>
+  </div>
+
+  <div class="full-table-content">
+    <h1>ตารางคะแนนการแข่งขัน</h1>
+    <p class="muted">ผลการแข่งขันและอันดับทีม</p>
+
+    <div id="fullResults">
+      <div class="table-empty">กำลังโหลดตารางคะแนน...</div>
+    </div>
+
+    <p class="refresh-note">ตารางจะอัปเดตข้อมูลอัตโนมัติทุก 5 วินาที</p>
+  </div>
+</section>
+
 <footer>FREE FIRE ARENA</footer>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbw5m2ifoLXXLFjttpf2MFH-FGuyTAIBrMfb6etAxz5-X0Vcpd2mn4jxPgYLcw5SKzS8/exec";
 
 let adminToken = "";
+let latestResults = [];
 
 /* เชื่อมต่อ Google Apps Script */
 async function api(functionName, ...args) {
@@ -205,9 +300,63 @@ function escapeHTML(value) {
   })[c]);
 }
 
+/* สร้างตารางคะแนนแบบแถวและคอลัมน์จริง */
+function renderScoreTable(results) {
+  if (!Array.isArray(results) || results.length === 0) {
+    return '<div class="table-empty">ยังไม่มีผลการแข่งขัน</div>';
+  }
+
+  const sorted = [...results].sort((a,b) =>
+    Number(a.place || 999) - Number(b.place || 999)
+  );
+
+  return `
+    <div class="table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>อันดับ</th>
+            <th>ชื่อทีม</th>
+            <th>คะแนน</th>
+            <th>เพชรรางวัล</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sorted.map(r => `
+            <tr>
+              <td>${escapeHTML(r.place)}</td>
+              <td>${escapeHTML(r.teamName)}</td>
+              <td>${escapeHTML(r.points)}</td>
+              <td>${escapeHTML(r.diamonds)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* เปิดและปิดหน้าตารางเต็มจอ */
+function openFullTable() {
+  document.getElementById("fullTablePage").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  renderFullTable();
+}
+
+function closeFullTable() {
+  document.getElementById("fullTablePage").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+function renderFullTable() {
+  document.getElementById("fullResults").innerHTML =
+    renderScoreTable(latestResults);
+}
+
 /* เปิดและปิดหน้า ADMIN */
 function showAdmin() {
   const panel = document.getElementById("adminPanel");
+
   if (!panel) {
     alert("ไม่พบหน้า ADMIN");
     return;
@@ -238,20 +387,22 @@ async function loadPublic() {
         `).join("")
         : "ยังไม่มีทีมที่ได้รับอนุมัติ";
 
+    latestResults = Array.isArray(data.results) ? data.results : [];
+
+    /* ตารางในหน้าแรก */
     document.getElementById("results").innerHTML =
-      data.results.length
-        ? data.results.map(r => `
-          <div class="team">
-            อันดับ ${escapeHTML(r.place)} :
-            <b>${escapeHTML(r.teamName)}</b><br>
-            คะแนน ${escapeHTML(r.points)}<br>
-            เพชรรางวัล ${escapeHTML(r.diamonds)}
-          </div>
-        `).join("")
-        : "ยังไม่มีผลการแข่งขัน";
+      renderScoreTable(latestResults);
+
+    /* ตารางเต็มหน้าจะใช้ข้อมูลชุดเดียวกัน */
+    if (!document.getElementById("fullTablePage").classList.contains("hidden")) {
+      renderFullTable();
+    }
 
   } catch (error) {
     document.getElementById("teams").textContent = "ยังเชื่อมต่อระบบไม่ได้";
+    document.getElementById("results").textContent = "โหลดตารางคะแนนไม่สำเร็จ";
+    document.getElementById("fullResults").innerHTML =
+      '<div class="table-empty">ยังเชื่อมต่อระบบไม่ได้</div>';
     console.error("Public API:", error);
   }
 }
@@ -423,6 +574,7 @@ async function logoutAdmin() {
   document.getElementById("adminPassword").value = "";
 }
 
+/* เริ่มระบบและอัปเดตข้อมูลทุก 5 วินาที */
 loadPublic();
 setInterval(loadPublic, 5000);
 </script>

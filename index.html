@@ -1,11 +1,11 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FREE FIRE ARENA | MONNT</title><link rel="stylesheet" href="./style.css"></head><body>
 <header><b>FREE FIRE ARENA</b><a href="./admin/">🛡️ ADMIN</a></header>
-<main><section class="hero"><img src="./assets/monnt-arena.png" alt="MONNT FREE FIRE ARENA" style="width:min(100%,460px);height:auto"><h1>FREE FIRE ARENA</h1><p>สนามแข่งขันสำหรับผู้เล่น Free Fire</p><p>ค่าสมัครทีมละ 10 บาท | ทีมละ 2 คน</p><b id="capacity">กำลังโหลดข้อมูล...</b></section>
-<section class="card"><h2>ร่วมการแข่งขัน</h2><p>สมัครทีมของคุณเพื่อเข้าร่วมการแข่งขัน</p><a class="btn" href="./form/">สมัครเข้าร่วมการแข่งขัน</a></section>
-<section class="card"><h2>ผลการแข่งขัน</h2><p>ดูอันดับ คะแนน และเพชรรางวัล</p><a class="btn" href="./results/">ดูตารางคะแนน</a></section>
-<section class="card"><h2>ชุมชน MONNT</h2><p><a href="https://m.me/j/0TssYfjNV4Zf4vCc/?send_source=gc:copy_invite_link_c" target="_blank" rel="noopener">Messenger</a> · <a href="https://discord.gg/QWNMCv9WtK" target="_blank" rel="noopener">Discord</a></p></section></main>
-<footer>© 2026 MONNT. All rights reserved.<br>FREE FIRE ARENA Community Tournament<br>เว็บไซต์นี้ไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Garena</footer>
+<main><section class="hero"><img src="./assets/monnt-arena.png" alt="MONNT FREE FIRE ARENA" style="width:min(100%,460px);height:auto"><h1>FREE FIRE ARENA</h1><p data-i18n="tagline">สนามแข่งขันสำหรับผู้เล่น Free Fire</p><p data-i18n="feeShort">ค่าสมัครทีมละ 10 บาท | ทีมละ 2 คน</p><b id="capacity"><span data-i18n="loading">กำลังโหลดข้อมูล...</span></b></section>
+<section class="card"><h2 data-i18n="joinTitle">ร่วมการแข่งขัน</h2><p data-i18n="joinInfo">สมัครทีมของคุณเพื่อเข้าร่วมการแข่งขัน</p><a class="btn" href="./form/"><span data-i18n="register">สมัครเข้าร่วมการแข่งขัน</span></a></section>
+<section class="card"><h2 data-i18n="results">ผลการแข่งขัน</h2><p data-i18n="resultsInfoShort">ดูอันดับ คะแนน และเพชรรางวัล</p><a class="btn" href="./results/"><span data-i18n="viewScores">ดูตารางคะแนน</span></a></section>
+<section class="card"><h2 data-i18n="community">ชุมชน MONNT</h2><p><a href="https://m.me/j/0TssYfjNV4Zf4vCc/?send_source=gc:copy_invite_link_c" target="_blank" rel="noopener">Messenger</a> · <a href="https://discord.gg/QWNMCv9WtK" target="_blank" rel="noopener">Discord</a></p></section></main>
+<footer>© 2026 MONNT. All rights reserved.<br>FREE FIRE ARENA Community Tournament<br><span data-i18n="notAffiliated">เว็บไซต์นี้ไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Garena</span></footer>
 <script src="./config.js"></script><script>
-async function load(){if(await maintenanceGate())return;try{const d=await api("getPublicData");document.getElementById("capacity").textContent=`ทีมที่ได้รับอนุมัติ ${d.teamCount} / ${d.maxTeams}`;}catch(e){document.getElementById("capacity").textContent=e.message;}}
-load();setInterval(load,5000);
+async function load(){if(await maintenanceGate())return;try{const d=await api("getPublicData");document.getElementById("capacity").textContent=`${tr("capacity")} ${d.teamCount} / ${d.maxTeams}`;}catch(e){document.getElementById("capacity").textContent=e.message;}}
+document.addEventListener("monnt-language-change",load);load();setInterval(load,5000);
 </script></body></html>

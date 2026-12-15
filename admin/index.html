@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f4f6">
+<title>ADMIN | FREE FIRE ARENA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#20242b;font-family:Arial,sans-serif}
+header{background:#20242b;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header strong{font-size:18px}
+.header-links{display:flex;gap:8px}
+.header-links a,.header-links button{border:0;border-radius:9px;padding:10px 13px;text-decoration:none;font-weight:bold;cursor:pointer}
+.header-links a{background:#fff;color:#20242b}
+.header-links button{background:#dc2626;color:#fff}
+main{max-width:1000px;margin:auto;padding:20px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:15px;padding:20px;margin-bottom:18px}
+h2{font-size:20px;margin:0 0 16px}
+h3{font-size:17px;margin:20px 0 10px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
+button{cursor:pointer}
+.primary{width:100%;padding:13px;border:0;border-radius:10px;background:#20242b;color:#fff;font-weight:bold;margin-top:14px}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+.small-btn{border:0;border-radius:8px;padding:9px 12px;margin:7px 6px 0 0;font-weight:bold}
+.approve{background:#dcfce7;color:#166534}.reject{background:#ffedd5;color:#9a3412}.delete{background:#fee2e2;color:#991b1b}
+.admin-row,.team-row{border:1px solid #e5e7eb;border-radius:11px;padding:14px;margin:10px 0;line-height:1.8;overflow-wrap:anywhere}
+.muted{font-size:13px;color:#64748b;line-height:1.6}
+.status{display:inline-block;padding:4px 8px;border-radius:99px;background:#e0f2fe;color:#075985;font-size:12px;font-weight:bold}
+.maintenance-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:15px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:bold}
+.toggle input{width:20px;height:20px}
+.score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.score-grid input{min-width:0}
+.toast-host{position:fixed;top:18px;right:18px;z-index:2000;display:grid;gap:10px;width:min(360px,calc(100% - 36px))}
+.toast{padding:14px 16px;border-radius:12px;background:#fff;box-shadow:0 8px 28px #0002;border-left:5px solid #2563eb;line-height:1.5}
+.toast.success{border-color:#16a34a}.toast.warning{border-color:#ea8a15}.toast.danger{border-color:#dc2626}.toast.info{border-color:#2563eb}
+.modal-backdrop{position:fixed;inset:0;background:#0f172acc;z-index:2100;display:grid;place-items:center;padding:18px}
+.modal{width:min(430px,100%);background:#fff;border-radius:18px;padding:23px;box-shadow:0 20px 70px #0005}
+.modal-mark{font-size:28px;margin-bottom:8px}.modal h3{margin:0 0 9px;font-size:20px}.modal p{color:#64748b;line-height:1.6;margin:0 0 16px;white-space:pre-line}
+.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions button{flex:1;border:0;border-radius:10px;padding:13px;font-weight:bold}
+.modal-cancel{background:#e5e7eb;color:#1f2937}.modal-ok{background:#16a34a;color:#fff}
+.modal.warning .modal-ok{background:#ea8a15}.modal.danger .modal-ok{background:#dc2626}.modal.info .modal-ok{background:#2563eb}
+.login-wrap{max-width:430px;margin:8vh auto}
+.login-mark{text-align:center;font-size:38px;margin-bottom:10px}
+@media(max-width:650px){main{padding:13px}.card{padding:16px}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.header-links a,.header-links button{padding:9px;font-size:12px}.modal-actions{flex-direction:column-reverse}}
+</style>
+</head>
+<body>
+<header>
+  <strong>MONNT · ADMIN</strong>
+  <nav class="header-links">
+    <a href="../">หน้าแรก</a>
+    <button id="logoutButton" class="hidden" type="button" onclick="logoutAdmin()">ออกจากระบบ</button>
+  </nav>
+</header>
+
+<main>
+  <section id="loginView" class="login-wrap card">
+    <div class="login-mark">🔐</div>
+    <h2 style="text-align:center">เข้าสู่ระบบ ADMIN</h2>
+    <p class="muted" style="text-align:center">หน้านี้สำหรับผู้ดูแลการแข่งขันเท่านั้น</p>
+    <form id="loginForm">
+      <label for="adminPassword">รหัสผ่าน ADMIN</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" required>
+      <button class="primary" id="loginButton" type="submit">เข้าสู่ระบบ</button>
+    </form>
+  </section>
+
+  <section id="adminView" class="hidden">
+    <section class="card">
+      <h2>สถานะเว็บไซต์</h2>
+      <div class="maintenance-box">
+        <div class="toggle-row">
+          <div>
+            <b id="maintenanceLabel">กำลังตรวจสอบสถานะ...</b>
+            <div class="muted">เมื่อเปิดโหมดพัฒนา ผู้เข้าชมทุกอุปกรณ์จะเห็นหน้าแจ้งปรับปรุง และระบบสมัครทีมจะหยุดรับสมัคร</div>
+          </div>
+          <label class="toggle"><input id="maintenanceToggle" type="checkbox"> โหมดพัฒนา</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>จัดการทีม</h2>
+      <div id="adminTeams">กำลังโหลดข้อมูล...</div>
+    </section>
+
+    <section class="card">
+      <h2>บันทึกคะแนนการแข่งขัน</h2>
+      <p class="muted">กรอกอันดับและคะแนนของทีมที่ได้รับอนุมัติแล้ว อันดับ 4–8 จะตั้งเพชรรางวัลเป็น 0 โดยระบบ</p>
+      <div id="resultForm"></div>
+      <button class="primary" id="saveResultsButton" type="button" onclick="saveResults()">บันทึกผลการแข่งขัน</button>
+    </section>
+  </section>
+</main>
+
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+<div id="modalHost"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxTuuMfkiRiPYMeXEfA3AWTo7Dq2KoG2Q2A4w40m_bF1xUvB5EMQ4JmnlM2D3XxYKJo/exec";
+let adminToken = "";
+let currentMaintenance = false;
+
+async function api(action, ...args) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({action, args})
+  });
+  if (!response.ok) throw new Error("เชื่อมต่อระบบไม่สำเร็จ");
+  const result = await response.json();
+  if (!result.success) throw new Error(result.message || "เกิดข้อผิดพลาด");
+  return result.data;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function showToast(message, type="info") {
+  const host = document.getElementById("toastHost");
+  const item = document.createElement("div");
+  item.className = "toast " + type;
+  item.textContent = message;
+  host.appendChild(item);
+  setTimeout(() => item.remove(), 4200);
+}
+
+function showModal({title="ยืนยันรายการ", message="", type="info", confirmText="ยืนยัน", cancelText="ยกเลิก", requireText=""}) {
+  return new Promise(resolve => {
+    const host = document.getElementById("modalHost");
+    const backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop";
+    const modal = document.createElement("div");
+    modal.className = "modal " + type;
+    const mark = type === "danger" ? "⚠️" : type === "warning" ? "⚠️" : type === "success" ? "✓" : "ℹ️";
+    modal.innerHTML = `<div class="modal-mark">${mark}</div><h3>${escapeHTML(title)}</h3><p>${escapeHTML(message)}</p>`;
+    let input = null;
+    if (requireText) {
+      input = document.createElement("input");
+      input.placeholder = `พิมพ์ "${requireText}" เพื่อยืนยัน`;
+      input.autocomplete = "off";
+      modal.appendChild(input);
+    }
+    const actions = document.createElement("div");
+    actions.className = "modal-actions";
+    const cancel = document.createElement("button");
+    cancel.className = "modal-cancel";
+    cancel.textContent = cancelText;
+    cancel.onclick = () => finish(false);
+    const ok = document.createElement("button");
+    ok.className = "modal-ok";
+    ok.textContent = confirmText;
+    if (input) ok.disabled = true;
+    ok.onclick = () => finish(true);
+    actions.append(cancel, ok);
+    modal.appendChild(actions);
+    backdrop.appendChild(modal);
+    host.replaceChildren(backdrop);
+
+    let keyHandler;
+    function finish(value) {
+      if (keyHandler) document.removeEventListener("keydown", keyHandler);
+      host.replaceChildren();
+      resolve(value);
+    }
+    if (input) {
+      input.addEventListener("input", () => ok.disabled = input.value.trim() !== requireText);
+      input.focus();
+    } else ok.focus();
+
+    backdrop.addEventListener("click", e => {
+      if (e.target === backdrop && !requireText) finish(false);
+    });
+    keyHandler = e => {
+      if (e.key === "Escape" && !requireText) finish(false);
+    };
+    document.addEventListener("keydown", keyHandler);
+  });
+}
+
+function showLoggedIn() {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("adminView").classList.remove("hidden");
+  document.getElementById("logoutButton").classList.remove("hidden");
+}
+
+function showLoggedOut() {
+  adminToken = "";
+  document.getElementById("adminView").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+  document.getElementById("logoutButton").classList.add("hidden");
+  document.getElementById("adminPassword").value = "";
+}
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const button = document.getElementById("loginButton");
+  const password = document.getElementById("adminPassword").value;
+  if (!password) return showToast("กรุณากรอกรหัสผ่าน ADMIN", "warning");
+  button.disabled = true;
+  button.textContent = "กำลังเข้าสู่ระบบ...";
+  try {
+    const result = await api("adminLogin", password);
+    if (!result || !result.success || !result.token) throw new Error(result?.message || "เข้าสู่ระบบไม่สำเร็จ");
+    adminToken = result.token;
+    document.getElementById("adminPassword").value = "";
+    showLoggedIn();
+    await loadMaintenance();
+    await loadAdmin();
+    showToast("เข้าสู่ระบบ ADMIN สำเร็จ", "success");
+  } catch (error) {
+    showToast(error.message || "เข้าสู่ระบบไม่สำเร็จ", "danger");
+  } finally {
+    button.disabled = false;
+    button.textContent = "เข้าสู่ระบบ";
+  }
+});
+
+async function loadMaintenance() {
+  const status = await api("getMaintenanceStatus");
+  currentMaintenance = !!status.maintenanceMode;
+  document.getElementById("maintenanceToggle").checked = currentMaintenance;
+  document.getElementById("maintenanceLabel").textContent =
+    currentMaintenance ? "เปิดโหมดพัฒนาอยู่" : "เว็บไซต์เปิดให้ใช้งานตามปกติ";
+}
+
+document.getElementById("maintenanceToggle").addEventListener("change", async function() {
+  const nextValue = this.checked;
+  const approved = await showModal({
+    title: nextValue ? "เปิดโหมดพัฒนา" : "ปิดโหมดพัฒนา",
+    message: nextValue
+      ? "ผู้เข้าชมทุกคนจะเห็นหน้าแจ้งว่าเว็บไซต์อยู่ระหว่างการพัฒนา และจะไม่สามารถสมัครทีมได้"
+      : "หน้าแรกและระบบสมัครทีมจะกลับมาเปิดให้ผู้เข้าชมใช้งาน",
+    type: nextValue ? "warning" : "success",
+    confirmText: nextValue ? "เปิดโหมดพัฒนา" : "ปิดโหมดพัฒนา"
+  });
+  if (!approved) {
+    this.checked = currentMaintenance;
+    return;
+  }
+
+  this.disabled = true;
+  try {
+    const result = await api("adminSetMaintenance", adminToken, nextValue);
+    currentMaintenance = nextValue;
+    document.getElementById("maintenanceLabel").textContent =
+      currentMaintenance ? "เปิดโหมดพัฒนาอยู่" : "เว็บไซต์เปิดให้ใช้งานตามปกติ";
+    showToast(result.message, "success");
+  } catch (error) {
+    this.checked = currentMaintenance;
+    showToast(error.message || "เปลี่ยนสถานะไม่สำเร็จ", "danger");
+    if (/เซสชัน|เข้าสู่ระบบ/.test(error.message)) showLoggedOut();
+  } finally {
+    this.disabled = false;
+  }
+});
+
+async function loadAdmin() {
+  try {
+    const data = await api("adminGetData", adminToken);
+    document.getElementById("adminTeams").innerHTML = data.registrations.map(t => `
+      <div class="admin-row">
+        <b>${escapeHTML(t.teamName)}</b><br>
+        ${escapeHTML(t.player1)} / ${escapeHTML(t.player2)}<br>
+        UID: ${escapeHTML(t.uid1)} / ${escapeHTML(t.uid2)}<br>
+        สถานะ: <span class="status">${escapeHTML(t.status)}</span>
+        ${t.status === "PENDING_PAYMENT" ? `
+          <br><button class="small-btn approve" type="button" onclick="approveTeam(${Number(t.row)})">อนุมัติ</button>
+          <button class="small-btn reject" type="button" onclick="rejectTeam(${Number(t.row)})">ไม่อนุมัติ</button>
+        ` : ""}
+        <br><button class="small-btn delete" type="button" onclick="deleteTeam(${Number(t.row)})">ลบทีม</button>
+      </div>
+    `).join("") || "ยังไม่มีรายการสมัคร";
+
+    document.getElementById("resultForm").innerHTML =
+      data.registrations.filter(t => t.status === "APPROVED").map(t => `
+        <div class="team-row">
+          <b>${escapeHTML(t.teamName)}</b>
+          <div class="score-grid">
+            <div><label>อันดับ</label><input class="place" type="number" min="1" max="8" data-team="${escapeHTML(t.teamName)}"></div>
+            <div><label>คะแนน</label><input class="points" type="number" min="0" value="0"></div>
+            <div><label>เพชรรางวัล</label><input class="diamonds" type="number" min="0" value="0"></div>
+          </div>
+        </div>
+      `).join("") || '<p class="muted">ยังไม่มีทีมที่ได้รับอนุมัติ</p>';
+  } catch (error) {
+    showToast(error.message || "โหลดข้อมูล ADMIN ไม่สำเร็จ", "danger");
+    if (/เซสชัน|เข้าสู่ระบบ/.test(error.message)) showLoggedOut();
+  }
+}
+
+async function approveTeam(row) {
+  const ok = await showModal({
+    title: "ยืนยันอนุมัติทีม",
+    message: "ตรวจสอบการชำระเงินแล้วและต้องการอนุมัติทีมนี้ใช่ไหม?",
+    type: "warning",
+    confirmText: "อนุมัติทีม"
+  });
+  if (!ok) return;
+  try {
+    const result = await api("adminApprove", adminToken, row);
+    showToast(result.message || "อนุมัติทีมเรียบร้อย", "success");
+    await loadAdmin();
+  } catch (error) { showToast(error.message || "อนุมัติไม่สำเร็จ", "danger"); }
+}
+
+async function rejectTeam(row) {
+  const ok = await showModal({
+    title: "ยืนยันไม่อนุมัติทีม",
+    message: "ต้องการเปลี่ยนสถานะทีมนี้เป็นไม่อนุมัติใช่ไหม?",
+    type: "warning",
+    confirmText: "ไม่อนุมัติ"
+  });
+  if (!ok) return;
+  try {
+    const result = await api("adminReject", adminToken, row);
+    showToast(result.message || "ปฏิเสธทีมเรียบร้อย", "success");
+    await loadAdmin();
+  } catch (error) { showToast(error.message || "ปฏิเสธไม่สำเร็จ", "danger"); }
+}
+
+async function deleteTeam(row) {
+  const first = await showModal({
+    title: "ลบทีมนี้?",
+    message: "ข้อมูลทีมและผลคะแนนที่เกี่ยวข้องจะถูกลบถาวร การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+    type: "danger",
+    confirmText: "ดำเนินการต่อ"
+  });
+  if (!first) return;
+  const second = await showModal({
+    title: "ยืนยันการลบขั้นสุดท้าย",
+    message: 'หากแน่ใจ ให้พิมพ์คำว่า "ลบทีม" ในช่องด้านล่าง',
+    type: "danger",
+    confirmText: "ลบถาวร",
+    requireText: "ลบทีม"
+  });
+  if (!second) return;
+  try {
+    const result = await api("adminDeleteTeam", adminToken, row);
+    showToast(result.message || "ลบทีมเรียบร้อย", "success");
+    await loadAdmin();
+  } catch (error) { showToast(error.message || "ลบทีมไม่สำเร็จ", "danger"); }
+}
+
+async function saveResults() {
+  const button = document.getElementById("saveResultsButton");
+  const cards = [...document.querySelectorAll("#resultForm .team-row")];
+  const results = cards.map(card => ({
+    teamName: card.querySelector(".place").dataset.team,
+    place: card.querySelector(".place").value,
+    points: card.querySelector(".points").value,
+    diamonds: card.querySelector(".diamonds").value
+  })).filter(r => r.place !== "");
+
+  const ok = await showModal({
+    title: "ยืนยันบันทึกคะแนน",
+    message: `กำลังบันทึกผลคะแนนจำนวน ${results.length} ทีม ต้องการดำเนินการหรือไม่?`,
+    type: "warning",
+    confirmText: "บันทึกคะแนน"
+  });
+  if (!ok) return;
+
+  button.disabled = true;
+  button.textContent = "กำลังบันทึก...";
+  try {
+    const result = await api("adminSaveResults", adminToken, results);
+    showToast(result.message || "บันทึกคะแนนเรียบร้อย", "success");
+  } catch (error) {
+    showToast(error.message || "บันทึกคะแนนไม่สำเร็จ", "danger");
+  } finally {
+    button.disabled = false;
+    button.textContent = "บันทึกผลการแข่งขัน";
+  }
+}
+
+async function logoutAdmin() {
+  const ok = await showModal({
+    title: "ออกจากระบบ",
+    message: "ต้องการออกจากระบบ ADMIN ใช่ไหม?",
+    type: "warning",
+    confirmText: "ออกจากระบบ"
+  });
+  if (!ok) return;
+  try { await api("adminLogout", adminToken); } catch (error) { /* clear local session regardless */ }
+  showLoggedOut();
+  showToast("ออกจากระบบเรียบร้อย", "success");
+}
+
+/* ไม่เก็บ token ใน localStorage/sessionStorage:
+   เมื่อรีเฟรชหน้า ตัวแปรจะถูกล้างและต้องเข้าสู่ระบบใหม่ */
+showLoggedOut();
+document.getElementById("adminPassword").focus();
+</script>
+</body>
+</html>

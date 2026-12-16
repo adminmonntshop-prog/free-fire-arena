@@ -10,7 +10,6 @@ const ARENA_CHECKIN_SETTINGS_SHEET = "ArenaRoundCheckinSettings";
 const ARENA_CHECKIN_RECORDS_SHEET = "ArenaRoundCheckins";
 
 function arenaCheckinSpreadsheet_() {
-  if (typeof ensureArenaV2_ === "function") ensureArenaV2_();
   const active = SpreadsheetApp.getActiveSpreadsheet();
   if (active) return active;
 
@@ -62,8 +61,10 @@ function arenaCheckinHeaderMap_(sheet) {
 }
 
 function arenaCheckinRoundExists_(roundId) {
-  const data = getArenaData();
-  return (data.rounds || []).some(round => String(round.roundId) === String(roundId));
+  const sheet = arenaCheckinSpreadsheet_().getSheetByName("ArenaRounds");
+  if (!sheet || sheet.getLastRow() < 2) return false;
+  const map = arenaCheckinHeaderMap_(sheet);
+  return arenaCheckinRows_(sheet).some(row => String(row[map.roundId]) === String(roundId));
 }
 
 function arenaCheckinSetting_(roundId) {
@@ -119,6 +120,7 @@ function arenaCheckinFormatDate_(value) {
 }
 
 function getRoundCheckinOptions(roundId) {
+  if (typeof ensureArenaV2_ === "function") ensureArenaV2_();
   const id = String(roundId || "").trim();
   if (!id || !arenaCheckinRoundExists_(id)) throw new Error("ไม่พบรอบการแข่งขันที่เลือก");
   const setting = arenaCheckinSetting_(id);
@@ -142,6 +144,7 @@ function getRoundCheckinOptions(roundId) {
 }
 
 function getCheckinPreview(roundId, teamId, playerSlot) {
+  if (typeof ensureArenaV2_ === "function") ensureArenaV2_();
   const id = String(roundId || "").trim();
   if (!id || !arenaCheckinRoundExists_(id)) throw new Error("ไม่พบรอบการแข่งขันที่เลือก");
   if (!arenaCheckinSetting_(id).enabled) throw new Error("รอบนี้ยังไม่เปิดเช็กชื่อ");
@@ -223,6 +226,7 @@ function adminSetCheckinStatus(token, roundId, enabled) {
 function adminGetRoundCheckins(token, roundId) {
   const id = String(roundId || "").trim();
   const roundData = adminGetRoundData(token, id);
+  if (typeof ensureArenaV2_ === "function") ensureArenaV2_();
   const setting = arenaCheckinSetting_(id);
   const sheet = arenaCheckinRecordsSheet_();
   const map = arenaCheckinHeaderMap_(sheet);

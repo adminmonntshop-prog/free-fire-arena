@@ -53,3 +53,19 @@
 | `adminGetRoundCheckins(token, roundId)` | ADMIN ดูรายชื่อ สถานะ และเวลาที่เช็กชื่อ |
 
 การตรวจสอบสิทธิ์ ADMIN ใช้การตรวจสอบเดิมผ่าน `adminGetRoundData(token, roundId)` และการบันทึกเช็กชื่อจะตรวจสอบสถานะทีมและ UID จากชีตฝั่งเซิร์ฟเวอร์ ไม่เชื่อข้อมูลชื่อหรือ UID ที่ส่งมาจากเบราว์เซอร์
+
+## หมายเหตุแก้ไข ADMIN ที่พบใน Code.gs เดิม
+
+หากในฟังก์ชัน `setAdminPassword(newPassword)` ยังมีบรรทัดนี้:
+
+```javascript
+const password = clean_("ค่าลับ");
+```
+
+ให้เปลี่ยนเป็น:
+
+```javascript
+const password = clean_(newPassword);
+```
+
+คงการตรวจสอบความยาวรหัสผ่านเดิมไว้ และอย่าใส่รหัสผ่านจริงลงใน source code หรือ repository

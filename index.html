@@ -1,10 +1,56 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FREE FIRE ARENA | MONNT</title><link rel="stylesheet" href="./style.css"></head><body>
-<header><b>FREE FIRE ARENA</b><a href="./admin/">ADMIN</a></header>
-<main><section class="hero"><img src="./assets/monnt-arena.png" alt="MONNT FREE FIRE ARENA" style="width:min(100%,460px);height:auto"><h1>FREE FIRE ARENA</h1><p>สนามแข่งขันสำหรับผู้เล่น Free Fire</p><p>ค่าสมัครทีมละ 10 บาท · ทีมละ 2 คน</p><b id="capacity">กำลังโหลดข้อมูล...</b><p id="roundStatus" class="muted"></p></section>
-<section class="card"><h2>ร่วมการแข่งขัน</h2><p>สมัครทีมเพื่อเข้าร่วมรอบการแข่งขันที่กำลังเปิดรับสมัคร</p><a class="btn" href="./form/">สมัครทีม</a></section>
-<section class="card"><h2>ตารางผลการแข่งขัน</h2><p>ตรวจสอบอันดับและคะแนนของแต่ละรอบย้อนหลัง</p><a class="btn" href="./results/">ดูผลการแข่งขัน</a></section>
-<section class="card"><h2>ชุมชน MONNT</h2><p><a href="https://m.me/j/0TssYfjNV4Zf4vCc/?send_source=gc:copy_invite_link_c" target="_blank" rel="noopener">Messenger</a> · <a href="https://discord.gg/QWNMCv9WtK" target="_blank" rel="noopener">Discord</a></p></section></main>
-<footer>© 2026 MONNT. All rights reserved.<br>FREE FIRE ARENA Community Tournament<br>เว็บไซต์นี้ไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Garena</footer><script src="./config.js"></script><script>
-async function load(){if(await maintenanceGate())return;try{const d=await api("getArenaData"),active=d.rounds.find(r=>r.roundId===d.activeRoundId);if(active){const x=await api("getRoundPublicData",active.roundId);document.getElementById("capacity").textContent=`ทีมที่ได้รับอนุมัติ ${x.teamCount} / ${x.maxTeams}`;const labels={OPEN:"เปิดรับสมัคร",CLOSED:"ปิดรับสมัคร",WAITING:"รอรอบสมัคร"};document.getElementById("roundStatus").textContent=`รอบ ${active.roundId} · ${labels[active.registrationStatus]||"รอรอบสมัคร"}`;}else{document.getElementById("capacity").textContent="ขณะนี้ยังไม่มีรอบแข่งขันที่กำลังใช้งาน";document.getElementById("roundStatus").textContent="โปรดติดตามประกาศรอบการแข่งขันใหม่";}}catch(e){document.getElementById("capacity").textContent=e.message;}}
-load();setInterval(load,15000);
-</script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f3f5">
+<meta name="description" content="MONNT FREE FIRE ARENA เว็บไซต์สำหรับสมัครทีม เช็กชื่อ ติดตามคะแนน และดูประวัติการแข่งขัน">
+<title>MONNT FREE FIRE ARENA</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><b>MONNT · FREE FIRE ARENA</b><span class="muted">COMMUNITY TOURNAMENT</span></header>
+<main>
+<section class="hero">
+  <img src="./assets/monnt-arena.png" alt="MONNT FREE FIRE ARENA" style="width:min(100%,360px);height:auto">
+  <p class="eyebrow">MONNT COMMUNITY TOURNAMENT</p>
+  <h1>MONNT FREE FIRE ARENA</h1>
+  <p class="hero-lead">พื้นที่กลางสำหรับจัดการแข่งขันและติดตามผลการแข่งขันของชุมชน MONNT</p>
+  <p>เว็บไซต์นี้จัดทำขึ้นเพื่อให้ผู้เข้าแข่งขันสามารถสมัครทีม ตรวจสอบสถานะการสมัคร เช็กชื่อก่อนเริ่มแข่งขัน และติดตามคะแนนของแต่ละรอบได้อย่างสะดวก</p>
+  <div class="hero-facts"><span>ทีมละ 2 คน</span><span>ค่าสมัครทีมละ 10 บาท</span><span>สูงสุด 8 ทีมต่อรอบ</span></div>
+  <div class="round-summary"><b id="capacity">กำลังโหลดข้อมูลรอบแข่งขัน...</b><p id="roundStatus" class="muted"></p></div>
+</section>
+<section class="card">
+  <h2>เกี่ยวกับเว็บไซต์</h2>
+  <p>MONNT FREE FIRE ARENA ช่วยจัดการข้อมูลการแข่งขันไว้ในที่เดียว ตั้งแต่การรับสมัครและตรวจสอบทีม การยืนยันรายชื่อผู้เล่น การบันทึกคะแนน ไปจนถึงการเก็บประวัติการแข่งขันแยกตามรอบ</p>
+  <p class="muted">ข้อมูลทีมและผลการแข่งขันของแต่ละรอบจะแยกจากกัน เพื่อให้ตรวจสอบย้อนหลังได้ง่ายและเป็นระบบ</p>
+</section>
+<section class="card">
+  <h2>ช่องทางชุมชน MONNT</h2>
+  <p><a href="https://m.me/j/0TssYfjNV4Zf4vCc/?send_source=gc:copy_invite_link_c" target="_blank" rel="noopener">Messenger</a> · <a href="https://discord.gg/QWNMCv9WtK" target="_blank" rel="noopener">Discord</a></p>
+</section>
+</main>
+<footer>© 2026 MONNT. All rights reserved.<br>FREE FIRE ARENA Community Tournament<br>เว็บไซต์นี้ไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Garena</footer>
+<script src="./config.js"></script>
+<script>
+async function loadArenaHome(){
+  if(await maintenanceGate())return;
+  try{
+    const data=await api("getArenaData");
+    const active=(data.rounds||[]).find(r=>r.roundId===data.activeRoundId);
+    if(!active){
+      document.getElementById("capacity").textContent="ขณะนี้ยังไม่มีรอบแข่งขันที่กำลังใช้งาน";
+      document.getElementById("roundStatus").textContent="โปรดติดตามประกาศรอบการแข่งขันใหม่";
+      return;
+    }
+    const publicData=await api("getRoundPublicData",active.roundId);
+    const labels={OPEN:"เปิดรับสมัคร",CLOSED:"ปิดรับสมัคร",WAITING:"รอรอบสมัคร"};
+    document.getElementById("capacity").textContent="ทีมที่ได้รับอนุมัติ "+publicData.teamCount+" / "+publicData.maxTeams+" ทีม";
+    document.getElementById("roundStatus").textContent="รอบ "+active.roundId+" · "+(labels[active.registrationStatus]||"ไม่ระบุสถานะ");
+  }catch(error){document.getElementById("capacity").textContent=error.message||"ไม่สามารถโหลดข้อมูลได้";}
+}
+loadArenaHome();
+setInterval(loadArenaHome,30000);
+</script>
+</body>
+</html>

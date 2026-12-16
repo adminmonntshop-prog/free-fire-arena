@@ -1,6 +1,6 @@
 // ตั้ง URL Deployment ของ Google Apps Script เพียงจุดเดียว
 // ใช้ URL ที่ลงท้ายด้วย /exec จาก Deployment ปัจจุบัน
-window.ARENA_API_URL = "https://script.google.com/macros/s/AKfycbxjPiDrWbFUExdsU_oJJxBzldlRYdBeoVn1elFbVuYoMzzxpmbeL9qBjn11L1lDA6q-/exec";
+window.ARENA_API_URL = "https://script.google.com/macros/s/AKfycbxp1i3aMfJn9k92Gp3dTj6nRHQXhb81cTyZYQO7fOSDLaMO_pLOyPHS65pG1sdwr4dS/exec";
 async function api(action, ...args) {
   if (!window.ARENA_API_URL || window.ARENA_API_URL.includes("PASTE_CURRENT")) {
     throw new Error("กรุณาตั้งค่า Apps Script API URL ใน config.js ก่อนใช้งาน");

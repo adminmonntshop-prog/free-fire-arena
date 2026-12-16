@@ -29,8 +29,8 @@ async function maintenanceGate() {
     const s=await api("getMaintenanceStatus");
     if(s.maintenanceMode && !location.pathname.includes("/admin")) {
       const path=location.pathname;
-      const match=path.match(/^(.*?)(?:admin(?:\\/dashboard)?|form|results|checkin)(?:\\/|$)/);
-      const root=match?(match[1]||"/"):path.replace(/index\\.html$/,"").replace(/\\/?$/,"/");
+      const match=path.match(/^(.*?)(?:admin(?:\/dashboard)?|form|results|checkin)(?:\/|$)/);
+      const root=match?(match[1]||"/"):path.replace(/index\.html$/,"").replace(/\/?$/,"/");
       const adminUrl=root+"admin/";
       document.body.innerHTML=`<main class="maintenance"><section><div style="font-size:44px">🛠️</div><h1>เว็บไซต์อยู่ระหว่างการปรับปรุง</h1><p>โปรดกลับมาใช้งานอีกครั้งภายหลัง</p><a href="${adminUrl}">เข้าสู่ระบบ ADMIN</a></section></main>`;
       return true;

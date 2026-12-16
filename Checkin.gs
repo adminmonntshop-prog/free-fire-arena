@@ -27,9 +27,16 @@ function arenaCheckinEnsureSheet_(name, headers) {
   const ss = arenaCheckinSpreadsheet_();
   let sheet = ss.getSheetByName(name);
   if (!sheet) {
-    sheet = ss.insertSheet(name);
-    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-    sheet.setFrozenRows(1);
+    try {
+      sheet = ss.insertSheet(name);
+    } catch (error) {
+      sheet = ss.getSheetByName(name);
+      if (!sheet) throw error;
+    }
+    if (sheet.getLastRow() === 0) {
+      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+      sheet.setFrozenRows(1);
+    }
   } else if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
     sheet.setFrozenRows(1);

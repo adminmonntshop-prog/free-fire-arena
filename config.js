@@ -118,12 +118,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     const title=document.createElement("div");title.className="arena-drawer-title";
     title.innerHTML='<strong>MONNT</strong><span>FREE FIRE ARENA</span>';
     const nav=document.createElement("nav");
+    const hasAdminSession=!!sessionStorage.getItem("arenaAdminToken");
+    const adminHref=hasAdminSession?root+"admin/dashboard/":root+"admin/";
     const items=[
       ["หน้าแรก",root],
       ["สมัครทีม",root+"form/"],
       ["เช็กชื่อเข้าแข่งขัน",root+"checkin/"],
       ["ผลการแข่งขัน",root+"results/"],
-      [location.pathname.includes("/admin/dashboard")?"แผงควบคุม ADMIN":"เข้าสู่ระบบ ADMIN",root+"admin/"]
+      [hasAdminSession?"แผงควบคุม ADMIN":"เข้าสู่ระบบ ADMIN",adminHref]
     ];
     items.forEach(([label,url])=>{
       const a=document.createElement("a");a.href=url;a.textContent=label;

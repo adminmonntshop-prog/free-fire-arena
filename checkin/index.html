@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เช็กชื่อเข้าแข่งขัน | MONNT</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><b>MONNT · เช็กชื่อเข้าแข่งขัน</b><a href="../">หน้าเว็บไซต์</a></header>
+<main>
+<section class="card checkin-page">
+  <p class="eyebrow">MONNT FREE FIRE ARENA</p>
+  <h1>เช็กชื่อเข้าแข่งขัน</h1>
+  <p class="muted">สำหรับผู้เล่นจากทีมที่ได้รับอนุมัติในรอบการแข่งขันที่เปิดเช็กชื่อ</p>
+  <label for="roundSelect">รอบการแข่งขัน</label>
+  <select id="roundSelect" class="round-picker"><option value="">กำลังโหลดรอบ...</option></select>
+  <p id="checkinStatus" class="status">กำลังตรวจสอบสถานะ...</p>
+  <div id="checkinForm" hidden>
+    <label for="teamSelect">เลือกทีม</label>
+    <select id="teamSelect"><option value="">เลือกทีมของคุณ</option></select>
+    <label for="playerSelect">เลือกชื่อผู้เล่น</label>
+    <select id="playerSelect" disabled><option value="">เลือกผู้เล่น</option></select>
+    <button type="button" class="primary" id="previewButton" disabled>ตรวจสอบข้อมูลผู้เล่น</button>
+  </div>
+  <section id="previewCard" class="checkin-preview" hidden>
+    <h2>ยืนยันข้อมูลเช็กชื่อ</h2>
+    <dl>
+      <div><dt>ทีม</dt><dd id="previewTeam"></dd></div>
+      <div><dt>ชื่อผู้เล่น</dt><dd id="previewName"></dd></div>
+      <div><dt>UID</dt><dd id="previewUid"></dd></div>
+    </dl>
+    <p class="muted">โปรดตรวจสอบว่าชื่อและ UID เป็นของคุณก่อนยืนยัน</p>
+    <button type="button" class="primary" id="confirmButton">ยืนยันเช็กชื่อ</button>
+  </section>
+  <div id="checkinMessage" class="empty" hidden></div>
+</section>
+</main>
+<footer>© 2026 MONNT. All rights reserved.<br>FREE FIRE ARENA Community Tournament<br>เว็บไซต์นี้ไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Garena</footer>
+<script src="../config.js"></script>
+<script>
+const roundSelect=document.getElementById("roundSelect");
+const teamSelect=document.getElementById("teamSelect");
+const playerSelect=document.getElementById("playerSelect");
+const statusEl=document.getElementById("checkinStatus");
+const formEl=document.getElementById("checkinForm");
+const previewEl=document.getElementById("previewCard");
+const messageEl=document.getElementById("checkinMessage");
+let checkinOptions=null,previewData=null;
+function showMessage(message){messageEl.hidden=false;messageEl.textContent=message;}
+function clearPreview(){previewData=null;previewEl.hidden=true;}
+async function initCheckin(){
+  if(await maintenanceGate())return;
+  try{
+    const data=await api("getArenaData");
+    const rounds=data.rounds||[];
+    roundSelect.innerHTML=rounds.length?rounds.map(r=>'<option value="'+esc(r.roundId)+'">'+esc(r.roundId)+(r.status==="ACTIVE"?" · รอบปัจจุบัน":"")+'</option>').join(""):'<option value="">ยังไม่มีรอบแข่งขัน</option>';
+    if(!rounds.length){statusEl.textContent="ยังไม่มีรอบแข่งขัน";showMessage("ขณะนี้ยังไม่มีรอบแข่งขัน");return;}
+    roundSelect.value=data.activeRoundId||rounds[0].roundId;
+    await loadCheckinOptions();
+  }catch(e){statusEl.textContent=e.message||"โหลดข้อมูลไม่สำเร็จ";showMessage("ไม่สามารถโหลดข้อมูลการแข่งขันได้");}
+}
+async function loadCheckinOptions(){
+  formEl.hidden=true;previewEl.hidden=true;messageEl.hidden=true;clearPreview();
+  teamSelect.innerHTML='<option value="">กำลังโหลดทีม...</option>';
+  playerSelect.innerHTML='<option value="">เลือกผู้เล่น</option>';playerSelect.disabled=true;
+  try{
+    checkinOptions=await api("getRoundCheckinOptions",roundSelect.value);
+    if(!checkinOptions.enabled){
+      statusEl.textContent="ปิดเช็กชื่ออยู่";
+      showMessage("รอบนี้ยังไม่เปิดให้เช็กชื่อ โปรดติดตามประกาศจาก ADMIN");
+      return;
+    }
+    const teams=checkinOptions.teams||[];
+    if(!teams.length){statusEl.textContent="เปิดเช็กชื่อแล้ว";showMessage("ยังไม่มีทีมที่ได้รับอนุมัติในรอบนี้");return;}
+    statusEl.textContent="เปิดให้เช็กชื่อแล้ว";
+    teamSelect.innerHTML='<option value="">เลือกทีมของคุณ</option>'+teams.map(t=>'<option value="'+esc(t.teamId)+'">'+esc(t.teamName)+'</option>').join("");
+    formEl.hidden=false;
+  }catch(e){statusEl.textContent=e.message||"ตรวจสอบสถานะไม่สำเร็จ";showMessage(e.message||"ไม่สามารถตรวจสอบสถานะเช็กชื่อได้");}
+}
+teamSelect.addEventListener("change",()=>{
+  clearPreview();
+  const team=(checkinOptions?.teams||[]).find(t=>t.teamId===teamSelect.value);
+  playerSelect.innerHTML='<option value="">เลือกชื่อผู้เล่น</option>';
+  if(team){playerSelect.innerHTML+=(team.players||[]).map(p=>'<option value="'+p.slot+'">'+esc(p.name)+'</option>').join("");}
+  playerSelect.disabled=!team;
+  document.getElementById("previewButton").disabled=true;
+});
+playerSelect.addEventListener("change",()=>{
+  clearPreview();
+  document.getElementById("previewButton").disabled=!teamSelect.value||!playerSelect.value;
+});
+document.getElementById("previewButton").addEventListener("click",async()=>{
+  const button=document.getElementById("previewButton");
+  button.disabled=true;button.textContent="กำลังตรวจสอบ...";
+  try{
+    previewData=await api("getCheckinPreview",roundSelect.value,teamSelect.value,Number(playerSelect.value));
+    document.getElementById("previewTeam").textContent=previewData.teamName;
+    document.getElementById("previewName").textContent=previewData.playerName;
+    document.getElementById("previewUid").textContent=previewData.uid;
+    previewEl.hidden=false;messageEl.hidden=true;
+  }catch(e){toast(e.message||"ตรวจสอบข้อมูลไม่สำเร็จ","danger");}
+  finally{button.disabled=false;button.textContent="ตรวจสอบข้อมูลผู้เล่น";}
+});
+document.getElementById("confirmButton").addEventListener("click",async()=>{
+  if(!previewData)return;
+  if(!confirm("ยืนยันว่าเป็นข้อมูลของคุณและต้องการเช็กชื่อใช่หรือไม่?"))return;
+  const button=document.getElementById("confirmButton");
+  button.disabled=true;button.textContent="กำลังบันทึก...";
+  try{
+    const result=await api("submitPlayerCheckin",roundSelect.value,teamSelect.value,Number(playerSelect.value));
+    previewEl.hidden=true;formEl.hidden=true;statusEl.textContent="เช็กชื่อสำเร็จ";
+    showMessage(result.message||"บันทึกการเช็กชื่อเรียบร้อยแล้ว");
+  }catch(e){toast(e.message||"เช็กชื่อไม่สำเร็จ","danger");}
+  finally{button.disabled=false;button.textContent="ยืนยันเช็กชื่อ";}
+});
+roundSelect.addEventListener("change",loadCheckinOptions);
+initCheckin();
+</script>
+</body>
+</html>

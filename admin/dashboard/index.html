@@ -1,22 +1,36 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADMIN Dashboard | MONNT</title><link rel="stylesheet" href="../../style.css"></head><body>
 <header><b>MONNT · ADMIN</b><div><a href="../../">หน้าเว็บไซต์</a><button class="btn" id="logout">ออกจากระบบ</button></div></header><main>
 <section class="card"><div class="toolbar"><div><h1>แผงควบคุม ADMIN</h1><p class="muted">จัดการทีม คะแนน รอบแข่งขัน และประวัติ</p></div><div><label for="roundSelect">รอบการแข่งขันที่กำลังจัดการ</label><select id="roundSelect" class="round-picker"><option>กำลังโหลด...</option></select></div></div><p id="roundStatus" class="muted"></p><div class="row" id="registrationControls" hidden><b>สถานะรับสมัครของรอบที่เลือก</b><p id="registrationStatusText" class="muted"></p><div class="button-row"><button type="button" class="small ok" data-reg-status="OPEN">เปิดรับสมัคร</button><button type="button" class="small no" data-reg-status="CLOSED">ปิดรับสมัคร</button><button type="button" class="small" data-reg-status="WAITING">รอรอบสมัคร</button></div></div></section>
-<nav class="admin-nav" aria-label="เมนู ADMIN"><button class="active" data-tab="teams">จัดการทีม</button><button data-tab="scores">กรอกคะแนน</button><button data-tab="public">ตารางผลการแข่งขัน</button><button data-tab="history">ประวัติการแข่งขัน</button><button data-tab="settings">ตั้งค่าและสร้างรอบใหม่</button></nav>
+<nav class="admin-nav" aria-label="เมนู ADMIN"><button class="active" data-tab="teams">จัดการทีม</button><button data-tab="scores">กรอกคะแนน</button><button data-tab="public">ตารางผลการแข่งขัน</button><button data-tab="history">ประวัติการแข่งขัน</button><button data-tab="checkin">เช็กชื่อเข้าแข่งขัน</button><button data-tab="settings">ตั้งค่าและสร้างรอบใหม่</button></nav>
 <section class="card tab-panel" id="tab-teams"><h2>จัดการทีม</h2><div id="teams">กำลังโหลด...</div></section>
 <section class="card tab-panel" id="tab-scores" hidden><h2>กรอกคะแนนการแข่งขัน</h2><p class="muted">หัวข้อของแต่ละรอบแยกจากกัน และข้อมูลของทีมแต่ละทีมจะถูกจัดเก็บแยกกัน</p><div id="fieldEditor"></div><button class="btn secondary" id="addField">+ เพิ่มหัวข้อ</button><button class="primary" id="saveFields">บันทึกหัวข้อตาราง</button><div class="divider"></div><div id="scoreInputs"></div><button class="primary" id="saveScores">บันทึกคะแนน</button></section>
 <section class="card tab-panel" id="tab-public" hidden><h2>ตัวอย่างตารางผลการแข่งขัน</h2><p class="muted">รูปแบบเดียวกับที่ผู้เข้าชมเว็บไซต์จะเห็น</p><div id="publicPreview" class="empty">กำลังโหลด...</div></section>
 <section class="card tab-panel" id="tab-history" hidden><h2>ประวัติการแข่งขัน</h2><div id="historyRounds"></div><h2 style="margin-top:24px">ประวัติการดำเนินการ</h2><div id="auditLog"></div></section>
+<section class="card tab-panel" id="tab-checkin" hidden>
+<h2>เช็กชื่อเข้าแข่งขัน</h2>
+<p class="muted">จัดการการเปิด-ปิดเช็กชื่อและตรวจสอบรายชื่อผู้เล่นของรอบที่เลือก</p>
+<div class="checkin-admin-toolbar">
+  <div><b id="checkinStatusLabel">กำลังโหลดสถานะ...</b><p class="muted" id="checkinStatusNote"></p></div>
+  <div class="button-row"><button type="button" class="small ok" id="openCheckin">เปิดเช็กชื่อ</button><button type="button" class="small no" id="closeCheckin">ปิดเช็กชื่อ</button><button type="button" class="small" id="refreshCheckin">รีเฟรชรายชื่อ</button></div>
+</div>
+<div class="checkin-metrics">
+  <div class="metric"><strong id="checkinCount">0</strong><span class="muted">เช็กชื่อแล้ว</span></div>
+  <div class="metric"><strong id="checkinTotal">0</strong><span class="muted">ผู้เล่นทั้งหมด</span></div>
+  <div class="metric"><strong id="checkinPending">0</strong><span class="muted">ยังไม่เช็กชื่อ</span></div>
+</div>
+<div id="checkinRoster" class="empty">กำลังโหลดรายชื่อ...</div>
+</section>
 <section class="card tab-panel" id="tab-settings" hidden><div class="two-col"><div><h2>สร้างรอบใหม่</h2><p class="muted">รอบใหม่จะเริ่มต้นด้วยรายการสมัครทีมและคะแนนว่าง ไม่คัดลอกทีมจากรอบก่อน</p><label for="roundDate">วันที่แข่งขัน</label><input type="date" id="roundDate"><button class="primary" id="createRound">สร้างรอบใหม่</button></div><div><h2>สถานะเว็บไซต์</h2><label style="display:flex;align-items:center;gap:10px"><input id="maint" type="checkbox"> เปิดโหมดปิดปรับปรุงเว็บไซต์</label><p class="muted">สถานะนี้ใช้ร่วมกันทุกอุปกรณ์</p></div></div>
 <div class="danger-zone card" style="margin-top:22px"><h2>โซนอันตราย</h2><p>รีเซ็ตสถานะการแข่งขันที่กำลังใช้งาน โดยเก็บข้อมูลและประวัติการแข่งขันเดิมทั้งหมดไว้</p><label for="resetPhrase">พิมพ์ข้อความยืนยันให้ตรงทุกตัว</label><input id="resetPhrase" autocomplete="off" placeholder="RESET MONNT ARENA"><button class="primary" id="resetButton" disabled>รีเซ็ตการแข่งขันทั้งหมด</button></div></section>
 </main><footer>© 2026 MONNT. All rights reserved.<br>FREE FIRE ARENA Community Tournament<br>เว็บไซต์นี้ไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Garena</footer>
 <script src="../../config.js"></script><script>
 const token=sessionStorage.getItem("arenaAdminToken");if(!token)location.replace("../");let arena={},roundData=null,selectedRound="",fieldsDraft=[];
 function authError(e){toast(e.message||"เกิดข้อผิดพลาด","danger");if(/เซสชัน|เข้าสู่ระบบ ADMIN/.test(e.message||"")){sessionStorage.removeItem("arenaAdminToken");location.replace("../");}}
-function showTab(name){document.querySelectorAll(".admin-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab-panel").forEach(p=>p.hidden=p.id!=="tab-"+name);if(name==="history")loadHistory();if(name==="public")renderPreview();}
+function showTab(name){document.querySelectorAll(".admin-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab-panel").forEach(p=>p.hidden=p.id!=="tab-"+name);if(name==="history")loadHistory();if(name==="public")renderPreview();if(name==="checkin")loadCheckins();}
 document.querySelectorAll(".admin-nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 function roundLabel(r){const reg={OPEN:"เปิดรับสมัคร",CLOSED:"ปิดรับสมัคร",WAITING:"รอรอบสมัคร"}[r.registrationStatus]||"ไม่ระบุสถานะ";return `${r.roundId}${r.status==="ACTIVE"?" · กำลังแข่งขัน":r.status==="RESET"?" · รีเซ็ตแล้ว":" · เก็บประวัติ"} · ${reg}`;}
 async function refreshRounds(prefer){arena=await api("getArenaData");const list=arena.rounds||[],sel=document.getElementById("roundSelect");sel.innerHTML=list.length?list.map(r=>`<option value="${esc(r.roundId)}">${esc(roundLabel(r))}</option>`).join(""):`<option value="">ยังไม่มีรอบการแข่งขัน</option>`;selectedRound=prefer||arena.activeRoundId||(list[0]&&list[0].roundId)||"";sel.value=selectedRound;document.getElementById("roundStatus").textContent=selectedRound?`สถานะรอบ: ${(list.find(r=>r.roundId===selectedRound)||{}).status||""}`:"ยังไม่มีรอบการแข่งขัน กรุณาสร้างรอบใหม่";if(selectedRound)await loadRound(selectedRound);else{roundData=null;document.getElementById("registrationControls").hidden=true;renderTeams();renderFields();renderScores();}}
-async function loadRound(id){selectedRound=id;roundData=await api("adminGetRoundData",token,id);const r=roundData.round;document.getElementById("roundStatus").textContent=`รอบ ${r.roundId} · สถานะ ${r.status}`;const regLabels={OPEN:"เปิดรับสมัคร",CLOSED:"ปิดรับสมัคร",WAITING:"รอรอบสมัคร"};document.getElementById("registrationControls").hidden=false;document.getElementById("registrationStatusText").textContent=regLabels[r.registrationStatus]||"รอรอบสมัคร";renderTeams();fieldsDraft=(roundData.fields||[]).map(f=>({...f}));renderFields();renderScores();renderPreview();}
+async function loadRound(id){selectedRound=id;roundData=await api("adminGetRoundData",token,id);const r=roundData.round;document.getElementById("roundStatus").textContent=`รอบ ${r.roundId} · สถานะ ${r.status}`;const regLabels={OPEN:"เปิดรับสมัคร",CLOSED:"ปิดรับสมัคร",WAITING:"รอรอบสมัคร"};document.getElementById("registrationControls").hidden=false;document.getElementById("registrationStatusText").textContent=regLabels[r.registrationStatus]||"รอรอบสมัคร";renderTeams();fieldsDraft=(roundData.fields||[]).map(f=>({...f}));renderFields();renderScores();renderPreview();if(document.getElementById("tab-checkin")&&!document.getElementById("tab-checkin").hidden)loadCheckins();}
 document.getElementById("roundSelect").addEventListener("change",e=>loadRound(e.target.value).catch(authError));
 document.querySelectorAll("[data-reg-status]").forEach(btn=>btn.addEventListener("click",async()=>{if(!selectedRound)return;try{const r=await api("adminSetRegistrationStatus",token,selectedRound,btn.dataset.regStatus);toast(r.message,"success");await refreshRounds(selectedRound);}catch(e){authError(e);}}));
 function renderTeams(){const host=document.getElementById("teams");if(!roundData){host.innerHTML="<div class='empty'>ยังไม่มีรอบการแข่งขัน</div>";return;}const teams=roundData.teams||[];host.innerHTML=teams.length?teams.map(t=>`<div class="row"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(t.teamName)}</b><span class="status">${t.status==="APPROVED"?"อนุมัติแล้ว":t.status==="REJECTED"?"ไม่อนุมัติ":t.status==="WITHDRAWN"?"นำออกจากรอบ":"รอตรวจสอบ"}</span></div><div class="muted">${esc(t.player1)} (${esc(t.uid1)}) · ${esc(t.player2)} (${esc(t.uid2)})</div>${t.status==="PENDING_PAYMENT"?`<button class="small ok" onclick="teamAction('adminApproveRoundTeam','${t.teamId}')">อนุมัติ</button><button class="small no" onclick="teamAction('adminRejectRoundTeam','${t.teamId}')">ไม่อนุมัติ</button>`:""}${t.status!=="WITHDRAWN"?`<button class="small del" onclick="removeRoundTeam('${t.teamId}')">นำออกจากรอบ</button>`:""}</div>`).join(""):`<div class="empty">ยังไม่มีรายการสมัครในรอบนี้</div>`;}
@@ -32,6 +46,37 @@ document.getElementById("saveScores").addEventListener("click",async()=>{if(!rou
 function renderPreview(){const host=document.getElementById("publicPreview");if(!roundData){host.innerHTML="<div class='empty'>ยังไม่มีข้อมูล</div>";return;}const visible=roundData.fields.filter(f=>f.visible),teams=roundData.teams.filter(t=>t.status==="APPROVED");if(!teams.length){host.innerHTML="<div class='empty'>ยังไม่มีทีมที่ได้รับอนุมัติ</div>";return;}host.innerHTML=`<div class="table-wrap"><table class="score"><thead><tr><th>ชื่อทีม</th>${visible.map(f=>`<th>${esc(f.label)}</th>`).join("")}</tr></thead><tbody>${teams.map(t=>`<tr><td>${esc(t.teamName)}</td>${visible.map(f=>`<td>${esc(resultValue(t.teamId,f.fieldId)||"-")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
 async function loadHistory(){try{const list=arena.rounds||[];document.getElementById("historyRounds").innerHTML=list.length?`<div class="table-wrap"><table class="score"><thead><tr><th>วันที่ / รอบ</th><th>สถานะ</th><th>การดำเนินการ</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.roundId)}</td><td><span class="status ${r.status.toLowerCase()}">${r.status==="ACTIVE"?"กำลังแข่งขัน":r.status==="RESET"?"รีเซ็ตแล้ว":"เก็บประวัติ"}</span></td><td><button class="small" onclick="chooseRound('${esc(r.roundId)}')">เปิดดู</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">ยังไม่มีประวัติการแข่งขัน</div>`;const logs=await api("adminGetAuditLog",token);document.getElementById("auditLog").innerHTML=logs.length?logs.map(x=>`<div class="row"><b>${esc(x.action)}</b><div class="muted">${esc(x.timestamp)} · ${esc(x.actor)} · ${esc(x.roundId)}</div><div>${esc(x.details)}</div></div>`).join(""):`<div class="empty">ยังไม่มีประวัติการดำเนินการ</div>`;}catch(e){authError(e);}}
 window.chooseRound=async id=>{document.getElementById("roundSelect").value=id;await loadRound(id);showTab("public");};
+
+// ระบบเช็กชื่อผู้เข้าแข่งขันประจำรอบ
+async function loadCheckins(){
+  const host=document.getElementById("checkinRoster");
+  if(!selectedRound){host.innerHTML="<div class='empty'>กรุณาเลือกรอบการแข่งขันก่อน</div>";return;}
+  host.textContent="กำลังโหลดรายชื่อ...";
+  try{
+    const data=await api("adminGetRoundCheckins",token,selectedRound);
+    document.getElementById("checkinStatusLabel").textContent=data.enabled?"เปิดรับเช็กชื่ออยู่":"ปิดเช็กชื่ออยู่";
+    document.getElementById("checkinStatusNote").textContent=data.enabled?"ผู้เล่นที่ได้รับอนุมัติสามารถเช็กชื่อได้":"ผู้เล่นยังไม่สามารถเช็กชื่อได้ในขณะนี้";
+    document.getElementById("checkinCount").textContent=data.checkedInCount||0;
+    document.getElementById("checkinTotal").textContent=data.totalCount||0;
+    document.getElementById("checkinPending").textContent=Math.max(0,(data.totalCount||0)-(data.checkedInCount||0));
+    const roster=data.roster||[];
+    host.innerHTML=roster.length?'<div class="table-wrap"><table class="score checkin-table"><thead><tr><th>ทีม</th><th>ผู้เล่น</th><th>UID</th><th>สถานะ</th><th>เวลาเช็กชื่อ</th></tr></thead><tbody>'+
+      roster.map(p=>'<tr><td>'+esc(p.teamName)+'</td><td>'+esc(p.playerName)+'</td><td>'+esc(p.uid)+'</td><td><span class="status '+(p.checkedIn?'active':'')+'">'+(p.checkedIn?'เช็กชื่อแล้ว':'ยังไม่เช็กชื่อ')+'</span></td><td>'+esc(p.checkedInAt||'-')+'</td></tr>').join("")+
+      '</tbody></table></div>':"<div class='empty'>ยังไม่มีผู้เล่นจากทีมที่ได้รับอนุมัติในรอบนี้</div>";
+  }catch(e){host.textContent=e.message||"โหลดรายชื่อเช็กชื่อไม่สำเร็จ";authError(e);}
+}
+async function setCheckinEnabled(enabled){
+  if(!selectedRound)return;
+  try{
+    const result=await api("adminSetCheckinStatus",token,selectedRound,enabled);
+    toast(result.message||"บันทึกสถานะเช็กชื่อแล้ว","success");
+    await loadCheckins();
+  }catch(e){authError(e);}
+}
+document.getElementById("openCheckin").addEventListener("click",()=>setCheckinEnabled(true));
+document.getElementById("closeCheckin").addEventListener("click",()=>setCheckinEnabled(false));
+document.getElementById("refreshCheckin").addEventListener("click",loadCheckins);
+
 document.getElementById("createRound").addEventListener("click",async()=>{const date=document.getElementById("roundDate").value;if(!date)return toast("กรุณาเลือกวันที่แข่งขัน","warning");try{const r=await api("adminCreateRound",token,date);toast(r.message,"success");await refreshRounds(r.roundId);showTab("teams");}catch(e){authError(e);}});
 document.getElementById("maint").addEventListener("change",async e=>{try{const r=await api("adminSetMaintenance",token,e.target.checked);toast(r.message,"success");}catch(err){e.target.checked=!e.target.checked;authError(err);}});
 document.getElementById("resetPhrase").addEventListener("input",e=>document.getElementById("resetButton").disabled=e.target.value!=="RESET MONNT ARENA");

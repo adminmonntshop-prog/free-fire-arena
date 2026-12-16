@@ -28,7 +28,11 @@ async function maintenanceGate() {
   try {
     const s=await api("getMaintenanceStatus");
     if(s.maintenanceMode && !location.pathname.includes("/admin")) {
-      document.body.innerHTML=`<main class="maintenance"><section><div style="font-size:44px">🛠️</div><h1>เว็บไซต์อยู่ระหว่างการปรับปรุง</h1><p>โปรดกลับมาใช้งานอีกครั้งภายหลัง</p><a href="${location.pathname.includes("/form")?"../admin/":"./admin/"}">เข้าสู่ระบบ ADMIN</a></section></main>`;
+      const path=location.pathname;
+      const match=path.match(/^(.*?)(?:admin(?:\/dashboard)?|form|results|checkin)(?:\/|$)/);
+      const root=match?(match[1]||"/"):path.replace(/index\.html$/,"").replace(/\/?$/,"/");
+      const adminUrl=root+"admin/";
+      document.body.innerHTML=`<main class="maintenance"><section><div style="font-size:44px">🛠️</div><h1>เว็บไซต์อยู่ระหว่างการปรับปรุง</h1><p>โปรดกลับมาใช้งานอีกครั้งภายหลัง</p><a href="${adminUrl}">เข้าสู่ระบบ ADMIN</a></section></main>`;
       return true;
     }
   } catch(e) { console.warn(e); }
@@ -79,3 +83,70 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(LANG.th[key]) el.placeholder=LANG.th[key];
  });
 });
+
+// เมนูส่วนกลาง MONNT FREE FIRE ARENA
+(function initArenaNavigation(){
+  function rootPath(){
+    const path=location.pathname;
+    const match=path.match(/^(.*?)(?:admin\/dashboard|admin|form|results|checkin)(?:\/|$)/);
+    if(match) return match[1] || "/";
+    return path.replace(/index\.html$/,"").replace(/\/?$/,"/");
+  }
+  function mount(){
+    if(document.querySelector(".arena-menu-toggle") || !document.querySelector("header")) return;
+    const root=rootPath();
+    const header=document.querySelector("header");
+    const first=header.firstElementChild;
+    const brandWrap=document.createElement("div");
+    brandWrap.className="arena-header-brand";
+    const toggle=document.createElement("button");
+    toggle.type="button";
+    toggle.className="arena-menu-toggle";
+    toggle.setAttribute("aria-label","เปิดเมนูหลัก");
+    toggle.setAttribute("aria-expanded","false");
+    toggle.innerHTML='<span></span><span></span><span></span>';
+    if(first){header.insertBefore(brandWrap,first);brandWrap.append(toggle,first);}
+    else header.append(toggle);
+    const backdrop=document.createElement("button");
+    backdrop.type="button";backdrop.className="arena-menu-backdrop";
+    backdrop.setAttribute("aria-label","ปิดเมนู");
+    const drawer=document.createElement("aside");
+    drawer.className="arena-drawer";
+    drawer.setAttribute("aria-label","เมนูหลัก");
+    const close=document.createElement("button");
+    close.type="button";close.className="arena-menu-close";close.setAttribute("aria-label","ปิดเมนู");close.textContent="×";
+    const title=document.createElement("div");title.className="arena-drawer-title";
+    title.innerHTML='<strong>MONNT</strong><span>FREE FIRE ARENA</span>';
+    const nav=document.createElement("nav");
+    const hasAdminSession=!!sessionStorage.getItem("arenaAdminToken");
+    const adminHref=hasAdminSession?root+"admin/dashboard/":root+"admin/";
+    const items=[
+      ["หน้าแรก",root],
+      ["สมัครทีม",root+"form/"],
+      ["เช็กชื่อเข้าแข่งขัน",root+"checkin/"],
+      ["ผลการแข่งขัน",root+"results/"],
+      [hasAdminSession?"แผงควบคุม ADMIN":"เข้าสู่ระบบ ADMIN",adminHref]
+    ];
+    items.forEach(([label,url])=>{
+      const a=document.createElement("a");a.href=url;a.textContent=label;
+      if(location.pathname===url || (url!==root && location.pathname.startsWith(url))) a.classList.add("current");
+      nav.append(a);
+    });
+    const note=document.createElement("p");note.className="arena-drawer-note";note.textContent="MONNT FREE FIRE ARENA · Community Tournament";
+    drawer.append(title,close,nav,note);
+    document.body.append(backdrop,drawer);
+    function setOpen(open){
+      document.body.classList.toggle("arena-menu-open",open);
+      toggle.setAttribute("aria-expanded",String(open));
+      if(open) close.focus(); else toggle.focus();
+    }
+    toggle.addEventListener("click",()=>setOpen(true));
+    close.addEventListener("click",()=>setOpen(false));
+    backdrop.addEventListener("click",()=>setOpen(false));
+    nav.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false)});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount,{once:true});
+  else mount();
+})();
+

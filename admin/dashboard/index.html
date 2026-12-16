@@ -76,7 +76,8 @@ async function setCheckinEnabled(enabled){
 document.getElementById("openCheckin").addEventListener("click",()=>setCheckinEnabled(true));
 document.getElementById("closeCheckin").addEventListener("click",()=>setCheckinEnabled(false));
 document.getElementById("refreshCheckin").addEventListener("click",loadCheckins);
-\ndocument.getElementById("createRound").addEventListener("click",async()=>{const date=document.getElementById("roundDate").value;if(!date)return toast("กรุณาเลือกวันที่แข่งขัน","warning");try{const r=await api("adminCreateRound",token,date);toast(r.message,"success");await refreshRounds(r.roundId);showTab("teams");}catch(e){authError(e);}});
+
+document.getElementById("createRound").addEventListener("click",async()=>{const date=document.getElementById("roundDate").value;if(!date)return toast("กรุณาเลือกวันที่แข่งขัน","warning");try{const r=await api("adminCreateRound",token,date);toast(r.message,"success");await refreshRounds(r.roundId);showTab("teams");}catch(e){authError(e);}});
 document.getElementById("maint").addEventListener("change",async e=>{try{const r=await api("adminSetMaintenance",token,e.target.checked);toast(r.message,"success");}catch(err){e.target.checked=!e.target.checked;authError(err);}});
 document.getElementById("resetPhrase").addEventListener("input",e=>document.getElementById("resetButton").disabled=e.target.value!=="RESET MONNT ARENA");
 document.getElementById("resetButton").addEventListener("click",async()=>{if(document.getElementById("resetPhrase").value!=="RESET MONNT ARENA")return;const ok=confirm("โซนอันตราย\n\nยืนยันรีเซ็ตสถานะการแข่งขันปัจจุบันหรือไม่?\nข้อมูลประวัติเดิมจะไม่ถูกลบ");if(!ok)return;try{const r=await api("adminResetAll",token,document.getElementById("resetPhrase").value);toast(r.message,"success");document.getElementById("resetPhrase").value="";document.getElementById("resetButton").disabled=true;await refreshRounds();showTab("history");}catch(e){authError(e);}});
